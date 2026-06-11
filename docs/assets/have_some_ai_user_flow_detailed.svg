@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1800" viewBox="0 0 1800 1800">
+<defs>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#173224" flood-opacity="0.12"/></filter>
+<marker id="arr" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#294b39"/></marker>
+<marker id="arrm" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#667269"/></marker>
+<pattern id="grain" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="5" cy="6" r="1" fill="#708076" opacity=".09"/><circle cx="18" cy="14" r=".8" fill="#708076" opacity=".07"/></pattern>
+<style>
+.title{font:700 44px 'PingFang SC','Hiragino Sans GB',Arial,sans-serif;fill:#17211b;letter-spacing:0}
+.sub{font:400 19px 'PingFang SC','Hiragino Sans GB',Arial,sans-serif;fill:#667269;letter-spacing:0}
+.sec{font:700 21px 'PingFang SC','Hiragino Sans GB',Arial,sans-serif;fill:#2e704f;letter-spacing:0}
+.nt{font:700 21px 'PingFang SC','Hiragino Sans GB',Arial,sans-serif;fill:#17211b;letter-spacing:0}
+.nb{font:400 16px 'PingFang SC','Hiragino Sans GB',Arial,sans-serif;fill:#667269;letter-spacing:0}
+.el{font:700 15px 'PingFang SC','Hiragino Sans GB',Arial,sans-serif;fill:#2e704f;letter-spacing:0}
+.sm{font:400 15px 'PingFang SC','Hiragino Sans GB',Arial,sans-serif;fill:#667269;letter-spacing:0}
+.ar{fill:none;stroke:#294b39;stroke-width:2.8;marker-end:url(#arr);stroke-linecap:round;stroke-linejoin:round}
+.so{fill:none;stroke:#667269;stroke-width:2.1;stroke-dasharray:7 7;marker-end:url(#arrm);stroke-linecap:round;stroke-linejoin:round}
+.lo{fill:none;stroke:#2e704f;stroke-width:2.2;stroke-dasharray:6 7;marker-end:url(#arr);stroke-linecap:round;stroke-linejoin:round}
+</style></defs>
+<rect width="1800" height="1800" fill="#eef4ef"/><rect width="1800" height="1800" fill="url(#grain)" opacity=".55"/>
+
+<text x="70" y="68" class="title">整点艾 Have Some “Ai”｜观众独立交互流程</text>
+<text x="72" y="105" class="sub">单独呈现观众路径：唤醒、语言选择、Food Gate 三分支、两道正式题、食物结果与结束。</text>
+<rect x="55" y="135" width="1690" height="265" rx="28" fill="#dfeee5" opacity=".76"/><text x="79" y="173" class="sec">0-1 唤醒与语言选择</text>
+<rect x="55" y="430" width="1690" height="330" rx="28" fill="#f4ecd8" opacity=".76"/><text x="79" y="468" class="sec">2 Food Gate：观众决定是否吃 / 聊 / 离开</text>
+<rect x="55" y="790" width="1690" height="430" rx="28" fill="#e5eef1" opacity=".76"/><text x="79" y="828" class="sec">3 正式题：只有 accepted A/B 进入食物分配</text>
+<rect x="55" y="1250" width="1690" height="255" rx="28" fill="#dfeee5" opacity=".76"/><text x="79" y="1288" class="sec">4 食物结果与工作人员队列</text>
+<rect x="55" y="1535" width="1690" height="210" rx="28" fill="#edf0ed" opacity=".76"/><text x="79" y="1573" class="sec">5 结束与回待机</text>
+<g filter="url(#sh)"><rect x="95" y="215" width="260" height="105" rx="20" fill="#fbfdfb" stroke="#294b39" stroke-width="1.8"/><text x="115" y="248" class="nt">待机 / 唤醒</text>
+<text x="115" y="276" text-anchor="start" class="nb">展示：按按钮叫醒我</text>
+<text x="115" y="298" text-anchor="start" class="nb">实体按钮或工作人员 New</text>
+</g>
+<g filter="url(#sh)"><rect x="455" y="215" width="250" height="105" rx="20" fill="#fbfdfb" stroke="#294b39" stroke-width="1.8"/><text x="475" y="248" class="nt">匿名编号</text>
+<text x="475" y="276" text-anchor="start" class="nb">生成 A001 public code</text>
+<text x="475" y="298" text-anchor="start" class="nb">观众无需注册</text>
+</g>
+<g filter="url(#sh)"><polygon points="870,188.0 1000.0,268 870,348.0 740.0,268" fill="#fbfdfb" stroke="#294b39" stroke-width="1.8"/><text x="870" y="260" text-anchor="middle" class="nt">语言选择</text>
+<text x="870" y="290" text-anchor="middle" class="nb">中文 / English</text>
+<text x="870" y="312" text-anchor="middle" class="nb">听不清则重问</text>
+</g>
+<g filter="url(#sh)"><rect x="1160" y="190" width="235" height="92" rx="20" fill="#fbfdfb" stroke="#294b39" stroke-width="1.8"/><text x="1180" y="223" class="nt">中文会话</text>
+<text x="1180" y="251" text-anchor="start" class="nb">response_language = zh</text>
+</g>
+<g filter="url(#sh)"><rect x="1160" y="310" width="235" height="92" rx="20" fill="#fbfdfb" stroke="#294b39" stroke-width="1.8"/><text x="1180" y="343" class="nt">English session</text>
+<text x="1180" y="371" text-anchor="start" class="nb">response_language = en</text>
+</g>
+<path d="M 355 267.5 C 405.0 267.5, 405.0 267.5, 455 267.5" class="ar"/>
+<text x="405.0" y="259.5" text-anchor="middle" class="el">New</text>
+<path d="M 705 267.5 C 722.5 267.5, 722.5 268, 740.0 268" class="ar"/>
+<text x="722.5" y="259.75" text-anchor="middle" class="el">开场问语言</text>
+<path d="M 1000.0 268 C 1080.0 268, 1080.0 236.0, 1160 236.0" class="ar"/>
+<text x="1080.0" y="244.0" text-anchor="middle" class="el">中文</text>
+<path d="M 1000.0 268 C 1080.0 268, 1080.0 356.0, 1160 356.0" class="ar"/>
+<text x="1080.0" y="304.0" text-anchor="middle" class="el">English</text>
+<path d="M 870 188 C 810 150, 810 125, 870 120 C 930 125, 930 150, 870 188" class="lo"/>
+<text x="870" y="118" text-anchor="middle" class="sm">unclear：重问语言</text>
+<g filter="url(#sh)"><rect x="110" y="540" width="380" height="125" rx="20" fill="#fbfdfb" stroke="#294b39" stroke-width="1.8"/><text x="130" y="573" class="nt">Food Gate 开场</text>
+<text x="130" y="601" text-anchor="start" class="nb">13 条 opener 轮换</text>
+<text x="130" y="623" text-anchor="start" class="nb">今天我雇佣了人类，想吃点什么，还是说说话？</text>
+</g>
+<g filter="url(#sh)"><polygon points="720,510.0 875.0,610 720,710.0 565.0,610" fill="#fbfdfb" stroke="#294b39" stroke-width="1.8"/><text x="720" y="602" text-anchor="middle" class="nt">观众意图</text>
+<text x="720" y="632" text-anchor="middle" class="nb">想吃 / 只聊天</text>
+<text x="720" y="654" text-anchor="middle" class="nb">不吃 / 听不清</text>
+</g>
+<g filter="url(#sh)"><rect x="1080" y="500" width="300" height="105" rx="20" fill="#f1dedb" stroke="#9b5a52" stroke-width="1.8"/><text x="1100" y="533" class="nt">听不清 / 噪声</text>
+<text x="1100" y="561" text-anchor="start" class="nb">不抽题，不写答案</text>
+<text x="1100" y="583" text-anchor="start" class="nb">回到 Food Gate 重问</text>
+</g>
+<g filter="url(#sh)"><rect x="1080" y="630" width="300" height="105" rx="20" fill="#fbfdfb" stroke="#294b39" stroke-width="1.8"/><text x="1100" y="663" class="nt">只聊天路径</text>
+<text x="1100" y="691" text-anchor="start" class="nb">最多 3 回合</text>
+<text x="1100" y="713" text-anchor="start" class="nb">不抽题，不分配食物</text>
+</g>
+<g filter="url(#sh)"><rect x="1080" y="760" width="300" height="105" rx="20" fill="#fbfdfb" stroke="#294b39" stroke-width="1.8"/><text x="1100" y="793" class="nt">不吃路径</text>
+<text x="1100" y="821" text-anchor="start" class="nb">最多 3 回合</text>
+<text x="1100" y="843" text-anchor="start" class="nb">删除临时观众后结束</text>
+</g>
+<path d="M 490 602.5 C 527.5 602.5, 527.5 610, 565.0 610" class="ar"/>
+<text x="527.5" y="598.25" text-anchor="middle" class="el">观众回答</text>
+<path d="M 875.0 610 C 977.5 610, 977.5 552.5, 1080 552.5" class="ar"/>
+<text x="977.5" y="573.25" text-anchor="middle" class="el">unclear / noise</text>
+<path d="M 875.0 610 C 977.5 610, 977.5 682.5, 1080 682.5" class="ar"/>
+<text x="977.5" y="638.25" text-anchor="middle" class="el">WANT_CHAT</text>
+<path d="M 875.0 610 C 977.5 610, 977.5 812.5, 1080 812.5" class="ar"/>
+<text x="977.5" y="703.25" text-anchor="middle" class="el">NO_FOOD</text>
+<path d="M 1080 552 C 850 420, 590 420, 490 590" class="lo"/>
+<text x="760" y="442" text-anchor="middle" class="sm">回到 Food Gate</text>
+<g filter="url(#sh)"><rect x="110" y="900" width="285" height="105" rx="20" fill="#fbfdfb" stroke="#294b39" stroke-width="1.8"/><text x="130" y="933" class="nt">想吃：抽正式题</text>
+<text x="130" y="961" text-anchor="start" class="nb">两个 YAML 模块各抽 1 题</text>
+<text x="130" y="983" text-anchor="start" class="nb">屏幕只显示 A/B</text>
+</g>
+<g filter="url(#sh)"><rect x="480" y="875" width="280" height="110" rx="20" fill="#fbfdfb" stroke="#294b39" stroke-width="1.8"/><text x="500" y="908" class="nt">正式题 1</text>
+<text x="500" y="936" text-anchor="start" class="nb">AI 只读题干</text>
+<text x="500" y="958" text-anchor="start" class="nb">观众自然语言回答</text>
+</g>
+<g filter="url(#sh)"><polygon points="930,847.5 1060.0,930 930,1012.5 800.0,930" fill="#fbfdfb" stroke="#294b39" stroke-width="1.8"/><text x="930" y="922" text-anchor="middle" class="nt">题 1 结果</text>
+<text x="930" y="952" text-anchor="middle" class="nb">accepted</text>
+<text x="930" y="974" text-anchor="middle" class="nb">unclear / chitchat / cancel</text>
+</g>
+<g filter="url(#sh)"><rect x="480" y="1080" width="280" height="110" rx="20" fill="#fbfdfb" stroke="#294b39" stroke-width="1.8"/><text x="500" y="1113" class="nt">正式题 2</text>
+<text x="500" y="1141" text-anchor="start" class="nb">同样只接受 accepted A/B</text>
+<text x="500" y="1163" text-anchor="start" class="nb">闲聊不会写入答案</text>
+</g>
+<g filter="url(#sh)"><polygon points="930,1055.5 1060.0,1138 930,1220.5 800.0,1138" fill="#fbfdfb" stroke="#294b39" stroke-width="1.8"/><text x="930" y="1130" text-anchor="middle" class="nt">题 2 结果</text>
+<text x="930" y="1160" text-anchor="middle" class="nb">accepted</text>
+<text x="930" y="1182" text-anchor="middle" class="nb">unclear / chitchat / cancel</text>
+</g>
+<g filter="url(#sh)"><rect x="1250" y="905" width="290" height="118" rx="20" fill="#fbfdfb" stroke="#294b39" stroke-width="1.8"/><text x="1270" y="938" class="nt">留在当前题</text>
+<text x="1270" y="966" text-anchor="start" class="nb">unclear / repeat：重问</text>
+<text x="1270" y="988" text-anchor="start" class="nb">chitchat 1-2：聊完拉回</text>
+<text x="1270" y="1010" text-anchor="start" class="nb">第 3 次：强制拉回</text>
+</g>
+<g filter="url(#sh)"><rect x="1250" y="1090" width="290" height="95" rx="20" fill="#f1dedb" stroke="#9b5a52" stroke-width="1.8"/><text x="1270" y="1123" class="nt">取消 / 结束</text>
+<text x="1270" y="1151" text-anchor="start" class="nb">cancel 直接结束会话</text>
+</g>
+<path d="M 720 710 C 570 790, 415 845, 255 900" class="ar"/>
+<text x="493" y="806" text-anchor="middle" class="el">WANT_FOOD</text>
+<path d="M 395 952.5 C 437.5 952.5, 437.5 930.0, 480 930.0" class="ar"/>
+<text x="437.5" y="933.25" text-anchor="middle" class="el">题 1</text>
+<path d="M 760 930.0 C 780.0 930.0, 780.0 930, 800.0 930" class="ar"/>
+<text x="780.0" y="922.0" text-anchor="middle" class="el">回答</text>
+<path d="M 930 1012.5 C 930 1046.25, 620.0 1046.25, 620.0 1080" class="ar"/>
+<text x="775.0" y="1038.25" text-anchor="middle" class="el">accepted</text>
+<path d="M 1060.0 930 C 1155.0 930, 1155.0 964.0, 1250 964.0" class="ar"/>
+<text x="1155.0" y="939.0" text-anchor="middle" class="el">unclear / chitchat</text>
+<path d="M 1060.0 930 C 1155.0 930, 1155.0 1137.5, 1250 1137.5" class="ar"/>
+<text x="1155.0" y="1025.75" text-anchor="middle" class="el">cancel</text>
+<path d="M 760 1135.0 C 780.0 1135.0, 780.0 1138, 800.0 1138" class="ar"/>
+<text x="780.0" y="1128.5" text-anchor="middle" class="el">回答</text>
+<path d="M 1060.0 1138 C 1155.0 1138, 1155.0 964.0, 1250 964.0" class="ar"/>
+<text x="1155.0" y="1043.0" text-anchor="middle" class="el">unclear / chitchat</text>
+<path d="M 1060.0 1138 C 1155.0 1138, 1155.0 1137.5, 1250 1137.5" class="ar"/>
+<text x="1155.0" y="1129.75" text-anchor="middle" class="el">cancel</text>
+<path d="M 1250 955 C 1110 1030, 950 805, 760 930" class="lo"/>
+<path d="M 1250 965 C 1050 1210, 910 1000, 760 1130" class="lo"/>
+<g filter="url(#sh)"><rect x="105" y="1338" width="285" height="105" rx="20" fill="#fbfdfb" stroke="#294b39" stroke-width="1.8"/><text x="125" y="1371" class="nt">规则分配</text>
+<text x="125" y="1399" text-anchor="start" class="nb">两道 accepted A/B</text>
+<text x="125" y="1421" text-anchor="start" class="nb">ScoringEngine 映射</text>
+</g>
+<g filter="url(#sh)"><rect x="470" y="1320" width="330" height="125" rx="20" fill="#fbfdfb" stroke="#294b39" stroke-width="1.8"/><text x="490" y="1353" class="nt">四种食物结果</text>
+<text x="490" y="1381" text-anchor="start" class="nb">soup / salad</text>
+<text x="490" y="1403" text-anchor="start" class="nb">aimiao_soup / aimiao_salad</text>
+</g>
+<g filter="url(#sh)"><rect x="890" y="1320" width="300" height="125" rx="20" fill="#fbfdfb" stroke="#294b39" stroke-width="1.8"/><text x="910" y="1353" class="nt">工作人员队列</text>
+<text x="910" y="1381" text-anchor="start" class="nb">pending → preparing → served</text>
+<text x="910" y="1403" text-anchor="start" class="nb">工作人员处理真实出餐</text>
+</g>
+<g filter="url(#sh)"><rect x="1280" y="1320" width="250" height="125" rx="20" fill="#fbfdfb" stroke="#294b39" stroke-width="1.8"/><text x="1300" y="1353" class="nt">店主宣布</text>
+<text x="1300" y="1381" text-anchor="start" class="nb">读出编号和食物</text>
+<text x="1300" y="1403" text-anchor="start" class="nb">展示页显示结果</text>
+</g>
+<path d="M 930 1220 C 760 1270, 550 1315, 250 1338" class="ar"/>
+<text x="640" y="1278" text-anchor="middle" class="el">题 2 accepted</text>
+<path d="M 390 1390.5 C 430.0 1390.5, 430.0 1382.5, 470 1382.5" class="ar"/>
+<path d="M 800 1382.5 C 845.0 1382.5, 845.0 1382.5, 890 1382.5" class="ar"/>
+<path d="M 1190 1382.5 C 1235.0 1382.5, 1235.0 1382.5, 1280 1382.5" class="ar"/>
+<rect x="505" y="1405" width="70" height="34" rx="17" fill="#eff8f1" stroke="#6eb58b" stroke-width="1.4"/><text x="540.0" y="1428" text-anchor="middle" class="el">soup</text>
+<rect x="585" y="1405" width="78" height="34" rx="17" fill="#eff8f1" stroke="#6eb58b" stroke-width="1.4"/><text x="624.0" y="1428" text-anchor="middle" class="el">salad</text>
+<rect x="675" y="1405" width="118" height="34" rx="17" fill="#eff8f1" stroke="#6eb58b" stroke-width="1.4"/><text x="734.0" y="1428" text-anchor="middle" class="el">aimiao_soup</text>
+<rect x="505" y="1450" width="138" height="34" rx="17" fill="#eff8f1" stroke="#6eb58b" stroke-width="1.4"/><text x="574.0" y="1473" text-anchor="middle" class="el">aimiao_salad</text>
+<g filter="url(#sh)"><rect x="110" y="1605" width="340" height="96" rx="20" fill="#fbfdfb" stroke="#294b39" stroke-width="1.8"/><text x="130" y="1638" class="nt">出餐后短聊</text>
+<text x="130" y="1666" text-anchor="start" class="nb">最多 2 回合，不改变 assignment</text>
+</g>
+<g filter="url(#sh)"><rect x="560" y="1605" width="320" height="96" rx="20" fill="#fbfdfb" stroke="#294b39" stroke-width="1.8"/><text x="580" y="1638" class="nt">结束 / 回待机</text>
+<text x="580" y="1666" text-anchor="start" class="nb">第 3 次追问、取消、无输入</text>
+<text x="580" y="1688" text-anchor="start" class="nb">显示：按按钮叫醒我</text>
+</g>
+<g filter="url(#sh)"><rect x="1010" y="1605" width="390" height="96" rx="20" fill="#f1dedb" stroke="#9b5a52" stroke-width="1.8"/><text x="1030" y="1638" class="nt">15 秒静默回待机</text>
+<text x="1030" y="1666" text-anchor="start" class="nb">等待观众说话时计时</text>
+<text x="1030" y="1688" text-anchor="start" class="nb">只清理语音资源，不写答案</text>
+</g>
+<path d="M 1405 1445 C 1210 1540, 600 1545, 280 1605" class="ar"/>
+<text x="980" y="1535" text-anchor="middle" class="el">结果后可短聊</text>
+<path d="M 450 1653.0 C 505.0 1653.0, 505.0 1653.0, 560 1653.0" class="ar"/>
+<text x="505.0" y="1645.0" text-anchor="middle" class="el">第 3 次结束</text>
+<path d="M 1400 1653.0 C 980.0 1653.0, 980.0 1653.0, 560 1653.0" class="so"/>
+<text x="980.0" y="1645.0" text-anchor="middle" class="el">回待机</text>
+<path d="M 1080 682 C 900 1500, 760 1550, 690 1605" class="so"/>
+<text x="750" y="1565" text-anchor="middle" class="sm">只聊天 / 不吃第 3 回合结束</text>
+<path d="M 1395 1140 C 1490 1320, 1300 1510, 810 1605" class="so"/>
+<text x="1330" y="1510" text-anchor="middle" class="sm">cancel 结束</text>
+<g filter="url(#sh)"><rect x="100" y="1732" width="1600" height="48" rx="20" fill="#fbfdfb" stroke="#6eb58b" stroke-width="1.8"/><text x="120" y="1765" class="nt">边界</text>
+<text x="120" y="1793" text-anchor="start" class="nb">展示页只读；豆包只做 ASR/TTS；文本 LLM 不决定最终食物；只有两道正式题 accepted A/B 进入分配。</text>
+</g>
+</svg>

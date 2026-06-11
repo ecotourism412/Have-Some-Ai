@@ -1,0 +1,2716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Have Some "Ai"</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --bg: #101211;
+    --panel: #181b19;
+    --panel-2: #20241f;
+    --line: #30382f;
+    --text: #eef0e8;
+    --dim: #969d90;
+    --green: #8bcf8b;
+    --red: #ef7d6f;
+    --blue: #8ab4f8;
+    --gold: #f0c866;
+    --ink: #080908;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+  }
+  header {
+    min-height: 56px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 18px;
+    background: #151815;
+    flex-wrap: wrap;
+  }
+  h1 { font-size: 17px; margin: 0; font-weight: 650; }
+  .badge, .pill {
+    font-family: var(--mono);
+    font-size: 12px;
+    border: 1px solid var(--line);
+    padding: 3px 8px;
+    border-radius: 999px;
+    color: var(--dim);
+  }
+  .badge { color: var(--green); border-radius: 4px; border-color: #456246; }
+  .layout {
+    min-height: calc(100vh - 56px);
+    display: grid;
+    grid-template-columns: minmax(420px, 1.2fr) minmax(360px, 0.8fr);
+  }
+  main {
+    padding: 24px;
+    border-right: 1px solid var(--line);
+  }
+  aside { background: #131612; }
+  section + section { margin-top: 18px; }
+  .band {
+    border: 1px solid var(--line);
+    background: var(--panel);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .band-title {
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+    color: var(--dim);
+    font-size: 12px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .band-body { padding: 16px; }
+  .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  button {
+    min-height: 36px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--panel-2);
+    color: var(--text);
+    padding: 7px 12px;
+    font: 600 14px var(--sans);
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--blue); }
+  button.primary { background: var(--green); color: var(--ink); border-color: var(--green); }
+  button.warn { color: var(--red); border-color: #6d3933; }
+  button:disabled { opacity: .45; cursor: default; }
+  input, textarea {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #101210;
+    color: var(--text);
+    min-height: 38px;
+    padding: 8px 10px;
+    font: 14px var(--sans);
+  }
+  textarea { min-height: 78px; resize: vertical; }
+  label {
+    display: block;
+    color: var(--dim);
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .participant-code {
+    font-family: var(--mono);
+    font-size: clamp(44px, 8vw, 92px);
+    line-height: .95;
+    color: var(--gold);
+  }
+  .status-line { color: var(--dim); font-family: var(--mono); font-size: 13px; }
+  .question {
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+  }
+  .question:first-child { border-top: 0; padding-top: 0; }
+  .question.active { background: #1b201b; margin: 0 -16px; padding: 16px; }
+  .module {
+    color: var(--blue);
+    font-size: 12px;
+    font-family: var(--mono);
+    margin-bottom: 8px;
+  }
+  .q-text { font-size: 18px; line-height: 1.45; margin-bottom: 6px; }
+  .q-text.zh { color: var(--gold); }
+  .choices {
+    display: grid;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .choice {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 10px;
+    align-items: start;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #101210;
+  }
+  .choice-letter {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--ink);
+    font: 700 14px var(--mono);
+  }
+  .choice-text { line-height: 1.35; }
+  .choice-zh { color: var(--gold); margin-top: 3px; }
+  .transcript {
+    margin-top: 12px;
+    padding: 10px;
+    min-height: 44px;
+    background: #101210;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: var(--text);
+    line-height: 1.45;
+  }
+  .result {
+    margin-top: 10px;
+    display: grid;
+    gap: 5px;
+    color: var(--dim);
+    font-size: 13px;
+  }
+  .conversation {
+    margin-top: 14px;
+    display: grid;
+    gap: 8px;
+  }
+  .shopkeeper-reply {
+    font-size: 18px;
+    line-height: 1.45;
+    color: var(--gold);
+  }
+  .assignment {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    align-items: end;
+  }
+  .food {
+    font-size: clamp(30px, 6vw, 58px);
+    line-height: 1;
+    font-weight: 750;
+  }
+  .food-zh {
+    font-size: clamp(24px, 4vw, 42px);
+    line-height: 1.15;
+    color: var(--gold);
+    margin-top: 6px;
+  }
+  .score {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--dim);
+    margin-top: 10px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th, td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    text-align: left;
+  }
+  th { color: var(--dim); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+  td.code { color: var(--gold); font-family: var(--mono); }
+  .side-pad { padding: 18px; }
+  .muted { color: var(--dim); }
+  .hidden { display: none; }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    main { border-right: 0; border-bottom: 1px solid var(--line); }
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Have Some "Ai"</h1>
+  <span id="health" class="badge">connecting</span>
+  <span id="voiceState" class="pill">voice idle</span>
+  <button id="hardwareButtonConnectBtn" onclick="connectHardwareButton()">Connect Button</button>
+  <span id="hardwareButtonState" class="pill">button disconnected</span>
+  <span class="pill">AI-generated voice / AI 生成语音</span>
+</header>
+
+<div class="layout">
+  <main>
+    <section class="band">
+      <div class="band-title">
+        <span>Participant / 观众</span>
+        <button id="newParticipantBtn" class="primary" onclick="newParticipant()">New</button>
+      </div>
+      <div class="band-body">
+        <div class="grid-2">
+          <div>
+            <label>Notes</label>
+            <input id="notes" placeholder="optional">
+          </div>
+          <div>
+            <label>Safety flags / 忌口与安全</label>
+            <input id="safety" placeholder="allergy, vegetarian, no dairy">
+          </div>
+        </div>
+        <div style="height:16px"></div>
+        <div id="participantView" class="hidden">
+          <div class="participant-code" id="publicCode"></div>
+          <div class="status-line" id="participantStatus"></div>
+          <div style="height:12px"></div>
+          <div class="row">
+            <button onclick="startQuestionnaire()">Start Questions</button>
+            <button id="voiceBtn" onclick="startVoiceSession()" disabled>Start Voice</button>
+            <button id="stopVoiceBtn" class="warn" onclick="stopVoiceSession()" disabled>Stop Voice</button>
+          </div>
+          <div id="conversationView" class="conversation hidden">
+            <div class="module" id="conversationStage"></div>
+            <div class="shopkeeper-reply" id="shopkeeperReply"></div>
+            <div class="transcript" id="visitorTranscript"></div>
+            <div class="result">
+              <span id="conversationProgress"></span>
+              <span id="conversationQuestion"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="band-title">
+        <span>Questions / 问题</span>
+        <span class="pill" id="questionProgress">0/0</span>
+      </div>
+      <div class="band-body" id="questionsBody">
+        <span class="muted">No active participant.</span>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="band-title">
+        <span>Transcript fallback / 转写调试</span>
+        <button id="manualSubmitBtn" onclick="submitManualTranscript()" disabled>Submit</button>
+      </div>
+      <div class="band-body">
+        <label>Use this only when streaming voice is unavailable.</label>
+        <textarea id="manualTranscript" placeholder="Paste or type the visitor transcript here."></textarea>
+      </div>
+    </section>
+
+    <section id="assignmentBand" class="band hidden">
+      <div class="band-title">
+        <span>Assignment / 分配结果</span>
+        <span class="pill" id="assignmentCode"></span>
+      </div>
+      <div class="band-body">
+        <div class="assignment">
+          <div>
+            <div class="food" id="foodLabel"></div>
+            <div class="food-zh" id="foodLabelZh"></div>
+            <div class="score" id="scoreLine"></div>
+          </div>
+          <button onclick="refreshQueue()">Queue</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside>
+    <div class="side-pad">
+      <section class="band">
+        <div class="band-title">
+          <span>Staff Queue</span>
+          <button onclick="refreshQueue()">Refresh</button>
+        </div>
+        <div class="band-body" style="padding:0">
+          <table>
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Food</th>
+                <th>Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="queueBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </aside>
+</div>
+
+<script>
+let currentParticipant = null;
+let currentQuestions = [];
+let activeQuestionIndex = 0;
+let voiceAnswers = {};
+let conversationState = null;
+let responseLanguage = null;
+let voiceConfig = null;
+let voiceRunActive = false;
+let mediaStream = null;
+let mediaRecorder = null;
+let audioChunks = [];
+let audioContext = null;
+let analyser = null;
+let vadFrame = null;
+let vadFallbackTimer = null;
+let recordingCancelled = false;
+let recordingStopReason = 'idle';
+let recordingStopRequested = false;
+let recordingStartedAt = 0;
+let activeRecordingMimeType = '';
+let pendingTranscript = '';
+let doubaoSocket = null;
+let doubaoStreamCaptureActive = false;
+let doubaoStreamClosing = false;
+let doubaoInputContext = null;
+let doubaoPlaybackContext = null;
+let doubaoPlaybackTime = 0;
+let doubaoProcessor = null;
+let doubaoSource = null;
+let doubaoCloseTimer = null;
+let doubaoTurnHadConversation = false;
+let doubaoPcmBuffer = new Uint8Array(0);
+let doubaoPlaybackSources = new Set();
+let doubaoDiscardPlayback = false;
+let doubaoLastInterruptAt = 0;
+let doubaoInterruptResetTimer = null;
+let doubaoPlaybackStartedAt = 0;
+let doubaoLastMicRms = 0;
+let doubaoPlaybackSpeechFrames = 0;
+let doubaoAudienceSpeechFrames = 0;
+let doubaoMicMutedForTts = false;
+let doubaoOutputSampleRate = 24000;
+let currentTtsDisplayText = '';
+let displaySpeechFallbackTimer = null;
+let displayAfterSpeechTimer = null;
+let displayAudienceResumeTimer = null;
+let displayAudienceSpeaking = false;
+let displayAudienceSpeakingTimer = null;
+let displayStandbyTimer = null;
+let displayFormalAnswerGreetingUntil = 0;
+let voiceSessionSilenceTimer = null;
+let voiceSessionSilenceResumeTimer = null;
+let voiceSessionSilenceWatchActive = false;
+let voiceSessionSilencePaused = false;
+let voiceSessionSilenceTimedOut = false;
+let hardwareButtonPort = null;
+let hardwareButtonReader = null;
+let hardwareButtonBuffer = '';
+let hardwareButtonReadLoopActive = false;
+let hardwareButtonNewInProgress = false;
+let hardwareButtonLastTriggerAt = 0;
+let displayWakeChannel = null;
+let displayWakeNewInProgress = false;
+let displayWakeLastTriggerAt = 0;
+
+const VAD = {
+  calibrationMs: 600,
+  minSpeechMs: 500,
+  silenceMs: 1100,
+  maxRecordingMs: 12000,
+  noSpeechTimeoutMs: 15000,
+};
+
+const DOUBAO_STREAM = {
+  localInterruptEnabled: false,
+  audienceActivityRms: 0.035,
+  audienceActivityFrames: 4,
+  playbackMicForwardRms: 0.12,
+  playbackMicForwardFrames: 3,
+  providerInterruptGraceMs: 2500,
+  interruptResetMs: 4500,
+};
+
+const VOICE_SESSION_SILENCE_TIMEOUT_MS = 15000;
+const DISPLAY_SPEECH_FALLBACK_MS = 20000;
+const DISPLAY_AUDIENCE_SPEECH_HOLD_MS = 1200;
+const DISPLAY_RESULT_HOLD_MS = 8000;
+const DISPLAY_FORMAL_ANSWER_GREETING_MS = 2300;
+const DISPLAY_WAKE_TEXT = '按按钮叫醒我\nPress the button to wake me';
+const DISPLAY_AVATAR_DEBUG = new URLSearchParams(window.location.search).has('avatarDebug');
+const DISPLAY_WAKE_CHANNEL = {
+  name: 'have_some_ai_wake',
+  requestType: 'particle_display_wake_request',
+  ackType: 'control_wake_ack',
+  triggerCooldownMs: 1200,
+};
+const HARDWARE_BUTTON = {
+  baudRate: 115200,
+  newCommand: 'NEW',
+  triggerCooldownMs: 1200,
+};
+
+const foodZh = {
+  soup: '汤',
+  salad: '沙拉',
+  aimiao_soup: '艾苗汤',
+  aimiao_salad: '艾苗沙拉',
+};
+
+const displayAvatarAdapter = createDisplayAvatarStateAdapter();
+
+async function api(path, options = {}) {
+  const response = await fetch(path, {
+    headers: { 'Content-Type': 'application/json' },
+    ...options,
+  });
+  if (!response.ok) {
+    const body = await response.json().catch(() => ({}));
+    throw new Error(body.detail || response.statusText);
+  }
+  return response.json();
+}
+
+function setHardwareButtonState(text, tone = 'dim') {
+  const state = document.getElementById('hardwareButtonState');
+  if (!state) return;
+  state.textContent = text;
+  const colors = {
+    dim: 'var(--dim)',
+    green: 'var(--green)',
+    red: 'var(--red)',
+    gold: 'var(--gold)',
+  };
+  state.style.color = colors[tone] || colors.dim;
+}
+
+function updateHardwareButtonControls() {
+  const connectBtn = document.getElementById('hardwareButtonConnectBtn');
+  if (!connectBtn) return;
+  if (!('serial' in navigator)) {
+    connectBtn.disabled = true;
+    connectBtn.textContent = 'No Serial';
+    return;
+  }
+  connectBtn.disabled = Boolean(hardwareButtonPort);
+  connectBtn.textContent = hardwareButtonPort ? 'Button Connected' : 'Connect Button';
+}
+
+function initializeHardwareButtonControls() {
+  updateHardwareButtonControls();
+  if (!('serial' in navigator)) {
+    setHardwareButtonState('serial unsupported', 'dim');
+    console.info('hardware button serial unavailable: Web Serial is not supported');
+    return;
+  }
+  setHardwareButtonState('button disconnected', 'dim');
+  navigator.serial.addEventListener('disconnect', (event) => {
+    const disconnectedPort = event.port || event.target;
+    if (disconnectedPort === hardwareButtonPort) {
+      console.info('hardware button serial disconnected');
+      closeHardwareButtonPort('button disconnected');
+    }
+  });
+}
+
+function initializeDisplayWakeChannel() {
+  if (!('BroadcastChannel' in window)) {
+    console.info('display wake channel unavailable: BroadcastChannel is not supported');
+    return;
+  }
+  displayWakeChannel = new BroadcastChannel(DISPLAY_WAKE_CHANNEL.name);
+  displayWakeChannel.addEventListener('message', event => {
+    void handleDisplayWakeChannelMessage(event.data);
+  });
+}
+
+async function handleDisplayWakeChannelMessage(message) {
+  if (!message || message.type !== DISPLAY_WAKE_CHANNEL.requestType) return;
+  const requestId = String(message.requestId || '');
+  await triggerDisplayWakeNewParticipant(requestId);
+}
+
+function postDisplayWakeAck(requestId, status) {
+  if (!displayWakeChannel || !requestId) return;
+  displayWakeChannel.postMessage({
+    type: DISPLAY_WAKE_CHANNEL.ackType,
+    requestId,
+    status,
+    sentAt: Date.now(),
+  });
+}
+
+async function triggerDisplayWakeNewParticipant(requestId) {
+  const now = Date.now();
+  if (displayWakeNewInProgress || now - displayWakeLastTriggerAt < DISPLAY_WAKE_CHANNEL.triggerCooldownMs) {
+    postDisplayWakeAck(requestId, 'ignored');
+    return;
+  }
+  displayWakeLastTriggerAt = now;
+  displayWakeNewInProgress = true;
+  console.info('display wake trigger: calling existing newParticipant()', { requestId });
+  try {
+    await newParticipant();
+    postDisplayWakeAck(requestId, 'created');
+  } catch (error) {
+    postDisplayWakeAck(requestId, 'failed');
+    console.error('display wake new participant failed', error);
+  } finally {
+    displayWakeNewInProgress = false;
+  }
+}
+
+async function connectHardwareButton() {
+  if (!('serial' in navigator)) {
+    setHardwareButtonState('serial unsupported', 'dim');
+    console.info('hardware button serial unavailable: Web Serial is not supported');
+    return;
+  }
+  if (hardwareButtonPort) {
+    setHardwareButtonState('button connected', 'green');
+    return;
+  }
+
+  unlockDoubaoPlaybackForGesture();
+  setHardwareButtonState('selecting button', 'gold');
+  try {
+    const port = await navigator.serial.requestPort();
+    await port.open({ baudRate: HARDWARE_BUTTON.baudRate });
+    hardwareButtonPort = port;
+    hardwareButtonReadLoopActive = true;
+    hardwareButtonBuffer = '';
+    setHardwareButtonState('button connected', 'green');
+    updateHardwareButtonControls();
+    console.info('hardware button serial connected', {
+      baudRate: HARDWARE_BUTTON.baudRate,
+    });
+    readHardwareButtonLoop(port);
+  } catch (error) {
+    hardwareButtonPort = null;
+    hardwareButtonReadLoopActive = false;
+    setHardwareButtonState('button unavailable', 'red');
+    updateHardwareButtonControls();
+    console.error('hardware button serial connection failed', error);
+  }
+}
+
+async function readHardwareButtonLoop(port) {
+  const decoder = new TextDecoder();
+  try {
+    while (port.readable && hardwareButtonReadLoopActive) {
+      hardwareButtonReader = port.readable.getReader();
+      try {
+        while (hardwareButtonReadLoopActive) {
+          const { value, done } = await hardwareButtonReader.read();
+          if (done) break;
+          if (value) {
+            readHardwareButtonText(decoder.decode(value, { stream: true }));
+          }
+        }
+      } finally {
+        hardwareButtonReader.releaseLock();
+        hardwareButtonReader = null;
+      }
+    }
+  } catch (error) {
+    if (hardwareButtonReadLoopActive) {
+      console.error('hardware button serial read failed', error);
+      setHardwareButtonState('button read failed', 'red');
+    }
+  } finally {
+    if (hardwareButtonPort === port) {
+      await closeHardwareButtonPort('button disconnected');
+    }
+  }
+}
+
+function readHardwareButtonText(text) {
+  hardwareButtonBuffer += text;
+  const lines = hardwareButtonBuffer.split(/\r?\n/);
+  hardwareButtonBuffer = lines.pop() || '';
+  if (hardwareButtonBuffer.length > 160) {
+    hardwareButtonBuffer = hardwareButtonBuffer.slice(-160);
+  }
+  for (const line of lines) {
+    handleHardwareButtonLine(line);
+  }
+}
+
+function handleHardwareButtonLine(rawLine) {
+  const line = String(rawLine || '').trim();
+  if (!line) return;
+  console.info('hardware button serial line', { line });
+  if (line === HARDWARE_BUTTON.newCommand) {
+    triggerHardwareNewParticipant(line);
+    return;
+  }
+  if (line.startsWith('READY')) {
+    setHardwareButtonState('button ready', 'green');
+  }
+}
+
+async function triggerHardwareNewParticipant(command) {
+  const now = Date.now();
+  if (hardwareButtonNewInProgress || now - hardwareButtonLastTriggerAt < HARDWARE_BUTTON.triggerCooldownMs) {
+    console.info('hardware button trigger ignored', {
+      command,
+      inProgress: hardwareButtonNewInProgress,
+    });
+    return;
+  }
+
+  hardwareButtonLastTriggerAt = now;
+  hardwareButtonNewInProgress = true;
+  setHardwareButtonState('button pressed', 'gold');
+  console.info('hardware button trigger: calling existing newParticipant()', { command });
+  try {
+    await newParticipant();
+    setHardwareButtonState(
+      currentParticipant?.public_code
+        ? `created ${currentParticipant.public_code}`
+        : 'participant created',
+      'green',
+    );
+  } catch (error) {
+    setHardwareButtonState('button trigger failed', 'red');
+    console.error('hardware button new participant failed', error);
+  } finally {
+    hardwareButtonNewInProgress = false;
+  }
+}
+
+async function closeHardwareButtonPort(stateText = 'button disconnected') {
+  hardwareButtonReadLoopActive = false;
+  const port = hardwareButtonPort;
+  hardwareButtonPort = null;
+  hardwareButtonBuffer = '';
+  if (hardwareButtonReader) {
+    try { await hardwareButtonReader.cancel(); } catch {}
+  }
+  if (port) {
+    try { await port.close(); } catch {}
+  }
+  setHardwareButtonState(stateText, 'dim');
+  updateHardwareButtonControls();
+}
+
+function clearVoiceSessionSilenceTimer() {
+  if (voiceSessionSilenceTimer) {
+    clearTimeout(voiceSessionSilenceTimer);
+    voiceSessionSilenceTimer = null;
+  }
+}
+
+function clearVoiceSessionSilenceResumeTimer() {
+  if (voiceSessionSilenceResumeTimer) {
+    clearTimeout(voiceSessionSilenceResumeTimer);
+    voiceSessionSilenceResumeTimer = null;
+  }
+}
+
+function startVoiceSessionSilenceWatch() {
+  voiceSessionSilenceWatchActive = true;
+  voiceSessionSilencePaused = false;
+  voiceSessionSilenceTimedOut = false;
+  clearVoiceSessionSilenceResumeTimer();
+  scheduleVoiceSessionSilenceTimer();
+}
+
+function stopVoiceSessionSilenceWatch() {
+  voiceSessionSilenceWatchActive = false;
+  voiceSessionSilencePaused = false;
+  voiceSessionSilenceTimedOut = false;
+  clearVoiceSessionSilenceTimer();
+  clearVoiceSessionSilenceResumeTimer();
+}
+
+function pauseVoiceSessionSilenceWatch() {
+  if (!voiceSessionSilenceWatchActive) return;
+  voiceSessionSilencePaused = true;
+  clearVoiceSessionSilenceTimer();
+  clearVoiceSessionSilenceResumeTimer();
+}
+
+function resumeVoiceSessionSilenceWatch(delayMs = 0) {
+  if (!voiceSessionSilenceWatchActive || voiceSessionSilenceTimedOut) return;
+  clearVoiceSessionSilenceResumeTimer();
+  const ms = Math.max(0, Number(delayMs) || 0);
+  if (ms > 16) {
+    voiceSessionSilenceResumeTimer = window.setTimeout(() => {
+      voiceSessionSilenceResumeTimer = null;
+      voiceSessionSilencePaused = false;
+      scheduleVoiceSessionSilenceTimer();
+    }, ms);
+    return;
+  }
+  voiceSessionSilencePaused = false;
+  scheduleVoiceSessionSilenceTimer();
+}
+
+function markVoiceSessionAudienceActivity() {
+  if (
+    !voiceSessionSilenceWatchActive ||
+    voiceSessionSilencePaused ||
+    voiceSessionSilenceTimedOut ||
+    doubaoMicMutedForTts
+  ) {
+    return;
+  }
+  scheduleVoiceSessionSilenceTimer();
+}
+
+function scheduleVoiceSessionSilenceTimer() {
+  clearVoiceSessionSilenceTimer();
+  if (
+    !voiceSessionSilenceWatchActive ||
+    voiceSessionSilencePaused ||
+    voiceSessionSilenceTimedOut
+  ) {
+    return;
+  }
+  voiceSessionSilenceTimer = window.setTimeout(
+    handleVoiceSessionSilenceTimeout,
+    VOICE_SESSION_SILENCE_TIMEOUT_MS,
+  );
+}
+
+function handleVoiceSessionSilenceTimeout() {
+  if (
+    voiceSessionSilenceTimedOut ||
+    voiceSessionSilencePaused ||
+    doubaoMicMutedForTts
+  ) {
+    return;
+  }
+  const hasOpenCapture =
+    voiceRunActive ||
+    doubaoStreamCaptureActive ||
+    (mediaRecorder && mediaRecorder.state !== 'inactive');
+  if (!hasOpenCapture) {
+    stopVoiceSessionSilenceWatch();
+    return;
+  }
+  voiceSessionSilenceTimedOut = true;
+  console.info('voice session silence timeout: returning to hardware wake state');
+  cancelVoiceResources('session_silence_timeout');
+  resetControlSessionToStandby();
+  syncDisplayStandby();
+}
+
+function resetControlSessionToStandby() {
+  voiceRunActive = false;
+  currentParticipant = null;
+  currentQuestions = [];
+  activeQuestionIndex = 0;
+  voiceAnswers = {};
+  conversationState = null;
+  responseLanguage = null;
+  pendingTranscript = '';
+  document.getElementById('participantView').classList.add('hidden');
+  document.getElementById('conversationView').classList.add('hidden');
+  document.getElementById('publicCode').textContent = '';
+  document.getElementById('participantStatus').textContent = '';
+  document.getElementById('shopkeeperReply').textContent = '';
+  document.getElementById('visitorTranscript').textContent = '';
+  document.getElementById('conversationProgress').textContent = '';
+  document.getElementById('conversationQuestion').textContent = '';
+  document.getElementById('assignmentBand').classList.add('hidden');
+  document.getElementById('questionsBody').innerHTML = '<span class="muted">No active participant.</span>';
+  document.getElementById('questionProgress').textContent = '0/0';
+  document.getElementById('voiceBtn').disabled = true;
+  document.getElementById('stopVoiceBtn').disabled = true;
+  document.getElementById('manualSubmitBtn').disabled = true;
+  setVoiceState('waiting for button');
+}
+
+const DISPLAY_FIELDS = [
+  'mode',
+  'display_text',
+  'food_name',
+  'food_subtitle',
+  'robot_active',
+  'avatar_greeting',
+  'avatar_system_speaking',
+  'avatar_audience_speaking',
+];
+const DISPLAY_FORBIDDEN_TEXT = [
+  '录音中',
+  '麦克风',
+  'ASR',
+  'TTS',
+  'WebSocket',
+  'conversation-stream',
+  'listening',
+  'transcribing',
+  'thinking',
+  'debug',
+  'database',
+  'queue',
+  'participant id',
+];
+
+async function updateDisplayState(payload) {
+  const body = {};
+  for (const field of DISPLAY_FIELDS) {
+    if (Object.prototype.hasOwnProperty.call(payload, field)) {
+      body[field] = payload[field];
+    }
+  }
+  if (Object.prototype.hasOwnProperty.call(body, 'display_text')) {
+    body.display_text = displaySafeText(body.display_text);
+  }
+  if (Object.prototype.hasOwnProperty.call(body, 'food_name')) {
+    body.food_name = displaySafeNullableText(body.food_name);
+  }
+  if (Object.prototype.hasOwnProperty.call(body, 'food_subtitle')) {
+    body.food_subtitle = displaySafeNullableText(body.food_subtitle);
+  }
+  try {
+    const response = await fetch('/api/v1/display-state', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    if (!response.ok) throw new Error(response.statusText);
+  } catch (error) {
+    console.debug('display state sync failed', {
+      reason: String(error?.message || error),
+    });
+  }
+}
+
+function createDisplayAvatarStateAdapter() {
+  let lastResolvedState = '';
+
+  function withDisplayAvatarState(payload, signals = {}) {
+    const isGreetingLanguageSelect = signals.isGreetingLanguageSelect ?? isGreetingDisplayActive();
+    const isGreeting = signals.isGreeting ?? isGreetingLanguageSelect;
+    const isSystemSpeaking = signals.isSystemSpeaking ?? (
+      payload.robot_active === true ||
+      payload.mode === 'robot_speaking'
+    );
+    const isAudienceSpeaking = signals.isAudienceSpeaking ?? displayAudienceSpeaking;
+    const avatarSignals = {
+      avatar_greeting: isGreeting,
+      avatar_system_speaking: isSystemSpeaking,
+      avatar_audience_speaking: isAudienceSpeaking && !isSystemSpeaking,
+    };
+    const resolvedState = resolveDisplayAvatarState(avatarSignals);
+    if (DISPLAY_AVATAR_DEBUG && resolvedState !== lastResolvedState) {
+      console.debug('display avatar state', {
+        state: resolvedState,
+        source: signals.source || 'display_sync',
+        isGreeting,
+        isGreetingLanguageSelect,
+        isSystemSpeaking,
+        isAudienceSpeaking,
+      });
+    }
+    lastResolvedState = resolvedState;
+    return { ...payload, ...avatarSignals };
+  }
+
+  return { withDisplayAvatarState };
+}
+
+function resolveDisplayAvatarState(signals) {
+  if (signals.avatar_greeting) return 'greeting_wave';
+  if (signals.avatar_system_speaking) return 'system_speaking';
+  if (signals.avatar_audience_speaking) return 'audience_speaking';
+  return 'idle_breathing';
+}
+
+function withDisplayAvatarState(payload, signals = {}) {
+  return displayAvatarAdapter.withDisplayAvatarState(payload, signals);
+}
+
+function displaySafeText(value) {
+  const text = String(value ?? '').trim();
+  if (!text) return '';
+  return DISPLAY_FORBIDDEN_TEXT.some(term => text.toLowerCase().includes(term.toLowerCase()))
+    ? ''
+    : text;
+}
+
+function displaySafeNullableText(value) {
+  if (value === null || value === undefined) return null;
+  const text = displaySafeText(value);
+  return text || null;
+}
+
+function clearDisplayStandbyTimer() {
+  if (displayStandbyTimer) {
+    clearTimeout(displayStandbyTimer);
+    displayStandbyTimer = null;
+  }
+}
+
+function syncDisplayStandby() {
+  clearDisplaySpeechFallback();
+  clearDisplayAfterSpeechTimer();
+  clearDisplayAudienceResumeTimer();
+  clearDisplayAudienceSpeaking();
+  clearDisplayStandbyTimer();
+  currentTtsDisplayText = '';
+  void updateDisplayState(withDisplayAvatarState({
+    mode: 'idle',
+    display_text: DISPLAY_WAKE_TEXT,
+    food_name: null,
+    food_subtitle: null,
+    robot_active: false,
+  }, {
+    source: 'standby',
+    isGreetingLanguageSelect: false,
+    isSystemSpeaking: false,
+    isAudienceSpeaking: false,
+  }));
+}
+
+function scheduleDisplayStandby(delayMs = DISPLAY_RESULT_HOLD_MS) {
+  clearDisplayStandbyTimer();
+  displayStandbyTimer = window.setTimeout(syncDisplayStandby, delayMs);
+}
+
+function syncDisplayIdle() {
+  clearDisplaySpeechFallback();
+  clearDisplayAfterSpeechTimer();
+  clearDisplayAudienceResumeTimer();
+  clearDisplayAudienceSpeaking();
+  clearDisplayStandbyTimer();
+  currentTtsDisplayText = '';
+  void updateDisplayState(withDisplayAvatarState({
+    mode: 'idle',
+    display_text: '',
+    food_name: null,
+    food_subtitle: null,
+    robot_active: false,
+  }, {
+    source: 'idle',
+    isGreetingLanguageSelect: false,
+    isSystemSpeaking: false,
+    isAudienceSpeaking: false,
+  }));
+}
+
+function syncDisplayQuestion(robotActive = false, options = {}) {
+  clearDisplayStandbyTimer();
+  const questionText = currentDisplayQuestionText();
+  if (!questionText) {
+    syncDisplayIdle();
+    return;
+  }
+  void updateDisplayState(withDisplayAvatarState({
+    mode: 'question',
+    display_text: questionText,
+    food_name: null,
+    food_subtitle: null,
+    robot_active: robotActive,
+  }, {
+    source: robotActive ? 'question_speech' : 'question',
+    isGreeting: options.isGreeting,
+    isGreetingLanguageSelect: isGreetingDisplayActive(),
+    isSystemSpeaking: robotActive,
+    isAudienceSpeaking: displayAudienceSpeaking,
+  }));
+}
+
+function syncDisplayRobotSpeaking(text, options = {}) {
+  clearDisplayAfterSpeechTimer();
+  clearDisplayAudienceResumeTimer();
+  clearDisplayStandbyTimer();
+  const displayText = displaySafeText(text) || currentDisplayQuestionText() || '';
+  void updateDisplayState(withDisplayAvatarState({
+    mode: 'robot_speaking',
+    display_text: displayText,
+    food_name: null,
+    food_subtitle: null,
+    robot_active: true,
+  }, {
+    source: 'system_speaking',
+    isGreeting: options.isGreeting,
+    isGreetingLanguageSelect: isGreetingDisplayActive(),
+    isSystemSpeaking: true,
+    isAudienceSpeaking: false,
+  }));
+}
+
+function syncDisplayAfterSpeech() {
+  clearDisplayAfterSpeechTimer();
+  clearDisplaySpeechFallback();
+  currentTtsDisplayText = '';
+  if (conversationState?.assignment) {
+    syncDisplayResult(conversationState.assignment);
+    return;
+  }
+  syncDisplayQuestion();
+}
+
+function syncDisplayResult(assignment) {
+  if (!assignment) return;
+  clearDisplayStandbyTimer();
+  const language = selectedResponseLanguage();
+  const zhLabel = foodZh[assignment.food_code] || '';
+  const foodName = language === 'en'
+    ? assignment.food_label
+    : (zhLabel || assignment.food_label);
+  const foodSubtitle = language === 'en'
+    ? (zhLabel || null)
+    : (assignment.food_label || null);
+  void updateDisplayState(withDisplayAvatarState({
+    mode: 'result',
+    display_text: language === 'en' ? "Today's food is ready" : '今日食物已生成',
+    food_name: foodName,
+    food_subtitle: foodSubtitle,
+    robot_active: false,
+  }, {
+    source: 'result',
+    isGreetingLanguageSelect: false,
+    isSystemSpeaking: false,
+    isAudienceSpeaking: false,
+  }));
+}
+
+function isAcceptedFormalAnswerResult(result) {
+  const answeredCount = Number(result?.answered_count || 0);
+  const totalQuestions = Number(result?.total_questions || 2);
+  return (
+    result?.interpretation?.status === 'accepted' &&
+    Boolean(result?.interpretation?.choice) &&
+    answeredCount > 0 &&
+    answeredCount <= totalQuestions
+  );
+}
+
+function shouldKeepDisplayFormalAnswerGreeting() {
+  return performance.now() < displayFormalAnswerGreetingUntil;
+}
+
+function syncDisplayFormalAnswerGreeting(result) {
+  if (!isAcceptedFormalAnswerResult(result)) return false;
+  displayFormalAnswerGreetingUntil = performance.now() + DISPLAY_FORMAL_ANSWER_GREETING_MS;
+  const systemSpeakingAfterGreeting = Boolean(result?.reply_text && !result?.assignment);
+  void updateDisplayState(withDisplayAvatarState({
+    robot_active: systemSpeakingAfterGreeting,
+  }, {
+    source: `formal_answer_greeting_${result.answered_count}`,
+    isGreeting: true,
+    isGreetingLanguageSelect: false,
+    isSystemSpeaking: systemSpeakingAfterGreeting,
+    isAudienceSpeaking: false,
+  }));
+  return true;
+}
+
+function syncDisplayError() {
+  clearDisplaySpeechFallback();
+  clearDisplayAfterSpeechTimer();
+  clearDisplayAudienceResumeTimer();
+  clearDisplayStandbyTimer();
+  currentTtsDisplayText = '';
+  void updateDisplayState(withDisplayAvatarState({
+    mode: 'error',
+    display_text: '暂时无法生成结果',
+    food_name: null,
+    food_subtitle: null,
+    robot_active: false,
+  }, {
+    source: 'error',
+    isGreetingLanguageSelect: false,
+    isSystemSpeaking: false,
+    isAudienceSpeaking: false,
+  }));
+}
+
+function isGreetingDisplayActive() {
+  return conversationState?.stage === 'language_gate';
+}
+
+function currentDisplayQuestionText() {
+  if (conversationState?.stage === 'language_gate') {
+    return 'Hi. 你好～ Do you want to talk in 中文 or English?\nEnglish\n中文';
+  }
+  const question = currentDisplayQuestion();
+  const language = selectedResponseLanguage();
+  const questionText = question
+    ? displayQuestionText(question, language)
+    : (conversationState?.current_question_text || '');
+  if (!questionText) return '';
+  const choices = question ? visibleChoices(question)
+    .map(choice => displayChoiceText(choice, language))
+    .filter(Boolean) : [];
+  return [questionText, ...choices].join('\n');
+}
+
+function syncDisplayTtsStart(text) {
+  pauseVoiceSessionSilenceWatch();
+  clearDisplayAfterSpeechTimer();
+  clearDisplayAudienceResumeTimer();
+  clearDisplayAudienceSpeaking();
+  currentTtsDisplayText = displaySafeText(text);
+  syncDisplayCurrentTtsSpeaking();
+  scheduleDisplaySpeechFallback();
+}
+
+function syncDisplayCurrentTtsSpeaking() {
+  const keepFormalAnswerGreeting = shouldKeepDisplayFormalAnswerGreeting();
+  if (shouldShowQuestionDuringTts()) {
+    syncDisplayQuestion(true, { isGreeting: keepFormalAnswerGreeting });
+  } else {
+    syncDisplayRobotSpeaking(
+      currentTtsDisplayText || conversationState?.reply_text || currentDisplayQuestionText(),
+      { isGreeting: keepFormalAnswerGreeting },
+    );
+  }
+}
+
+function shouldShowQuestionDuringTts() {
+  return /^formal_question_/.test(String(conversationState?.stage || '')) && Boolean(
+    currentDisplayQuestion() ||
+    conversationState?.current_question_id ||
+    conversationState?.current_question_text
+  );
+}
+
+function scheduleDisplaySpeechFallback() {
+  clearDisplaySpeechFallback();
+  displaySpeechFallbackTimer = window.setTimeout(syncDisplayAfterSpeech, DISPLAY_SPEECH_FALLBACK_MS);
+}
+
+function clearDisplaySpeechFallback() {
+  if (displaySpeechFallbackTimer) {
+    clearTimeout(displaySpeechFallbackTimer);
+    displaySpeechFallbackTimer = null;
+  }
+}
+
+function scheduleDisplayAfterSpeech(delayMs = 0) {
+  clearDisplayAfterSpeechTimer();
+  const ms = Math.max(0, Number(delayMs) || 0);
+  if (ms <= 16) {
+    syncDisplayAfterSpeech();
+    return;
+  }
+  displayAfterSpeechTimer = window.setTimeout(() => {
+    displayAfterSpeechTimer = null;
+    syncDisplayAfterSpeech();
+  }, ms);
+}
+
+function clearDisplayAfterSpeechTimer() {
+  if (displayAfterSpeechTimer) {
+    clearTimeout(displayAfterSpeechTimer);
+    displayAfterSpeechTimer = null;
+  }
+}
+
+function scheduleDisplayAudienceResume(delayMs = 0) {
+  clearDisplayAudienceResumeTimer();
+  const ms = Math.max(0, Number(delayMs) || 0);
+  displayAudienceResumeTimer = window.setTimeout(() => {
+    displayAudienceResumeTimer = null;
+    if (doubaoStreamCaptureActive && !doubaoMicMutedForTts) {
+      setDisplayAudienceSpeaking(true);
+    }
+  }, ms);
+}
+
+function clearDisplayAudienceResumeTimer() {
+  if (displayAudienceResumeTimer) {
+    clearTimeout(displayAudienceResumeTimer);
+    displayAudienceResumeTimer = null;
+  }
+}
+
+function markDisplayAudienceSpeaking(holdMs = DISPLAY_AUDIENCE_SPEECH_HOLD_MS) {
+  setDisplayAudienceSpeaking(true);
+  if (displayAudienceSpeakingTimer) clearTimeout(displayAudienceSpeakingTimer);
+  displayAudienceSpeakingTimer = window.setTimeout(() => {
+    setDisplayAudienceSpeaking(false);
+  }, holdMs);
+}
+
+function setDisplayAudienceSpeaking(active) {
+  if (!active && displayAudienceSpeakingTimer) {
+    clearTimeout(displayAudienceSpeakingTimer);
+    displayAudienceSpeakingTimer = null;
+  }
+  if (!active) clearDisplayAudienceResumeTimer();
+  if (displayAudienceSpeaking === active) return;
+  displayAudienceSpeaking = active;
+  void updateDisplayState(withDisplayAvatarState({
+    robot_active: false,
+  }, {
+    source: active ? 'audience_input_active' : 'audience_input_idle',
+    isGreetingLanguageSelect: isGreetingDisplayActive(),
+    isSystemSpeaking: false,
+    isAudienceSpeaking: active,
+  }));
+}
+
+function clearDisplayAudienceSpeaking() {
+  if (displayAudienceSpeakingTimer) {
+    clearTimeout(displayAudienceSpeakingTimer);
+    displayAudienceSpeakingTimer = null;
+  }
+  displayAudienceSpeaking = false;
+}
+
+function currentDisplayQuestion() {
+  if (conversationState?.current_question_id) {
+    const matched = currentQuestions.find(q => q.question_id === conversationState.current_question_id);
+    if (matched) return matched;
+  }
+  return currentQuestions[activeQuestionIndex] || null;
+}
+
+function displayQuestionText(question, language) {
+  if (language === 'en') {
+    return question.question_text || question.question_text_zh || '';
+  }
+  return question.question_text_zh || question.question_text || '';
+}
+
+function displayChoiceText(choice, language) {
+  const value = language === 'en'
+    ? (choice.text || choice.text_zh || '')
+    : (choice.text_zh || choice.text || '');
+  return value ? `${choice.id}. ${value}` : '';
+}
+
+async function getVoiceConfig() {
+  if (!voiceConfig) voiceConfig = await api('/api/v1/voice-config');
+  return voiceConfig;
+}
+
+async function pollHealth() {
+  try {
+    const h = await api('/health');
+    const el = document.getElementById('health');
+    el.textContent = h.status;
+    el.style.color = h.status === 'ok' ? 'var(--green)' : 'var(--red)';
+  } catch {
+    document.getElementById('health').textContent = 'offline';
+  }
+}
+
+async function newParticipant() {
+  unlockDoubaoPlaybackForGesture();
+  stopVoiceSession();
+  const notes = document.getElementById('notes').value.trim();
+  const safetyText = document.getElementById('safety').value.trim();
+  const participant = await api('/api/v1/participants', {
+    method: 'POST',
+    body: JSON.stringify({
+      notes: notes || null,
+      safety_flags: safetyText ? { raw: safetyText } : {},
+    }),
+  });
+  currentParticipant = participant;
+  currentQuestions = [];
+  activeQuestionIndex = 0;
+  voiceAnswers = {};
+  conversationState = null;
+  responseLanguage = null;
+  renderParticipant();
+  document.getElementById('assignmentBand').classList.add('hidden');
+  document.getElementById('questionsBody').innerHTML = '<span class="muted">Waiting.</span>';
+  document.getElementById('voiceBtn').disabled = true;
+  document.getElementById('manualSubmitBtn').disabled = true;
+  setVoiceState('voice idle');
+  syncDisplayIdle();
+  try {
+    await startConversationEntry();
+  } catch (error) {
+    console.error(error);
+    setVoiceState('conversation unavailable');
+    syncDisplayError();
+  }
+}
+
+function renderParticipant() {
+  document.getElementById('participantView').classList.remove('hidden');
+  document.getElementById('publicCode').textContent = currentParticipant.public_code;
+  document.getElementById('participantStatus').textContent =
+    currentParticipant.status + ' · ' + currentParticipant.id.slice(0, 8);
+}
+
+async function startQuestionnaire() {
+  if (!currentParticipant) return;
+  unlockDoubaoPlaybackForGesture();
+  await startConversationEntry();
+}
+
+async function startConversationEntry() {
+  if (!currentParticipant) return;
+  const config = await getVoiceConfig().catch(() => null);
+  const useDoubaoStream = isDoubaoStreamConfig(config);
+  if (useDoubaoStream) {
+    await startDoubaoStreamConversation(config, { prepareTurn: true });
+    return;
+  }
+  let result;
+  try {
+    result = await api(`/api/v1/participants/${currentParticipant.id}/conversation-turn`, {
+      method: 'POST',
+      body: JSON.stringify({ transcript: '', include_audio: !useDoubaoStream }),
+    });
+  } catch (error) {
+    if (useDoubaoStream) throw error;
+    console.debug('conversation entry speech unavailable', {
+      reason: String(error?.message || error),
+    });
+    result = await api(`/api/v1/participants/${currentParticipant.id}/conversation-turn`, {
+      method: 'POST',
+      body: JSON.stringify({ transcript: '', include_audio: false }),
+    });
+  }
+  await handleConversationResult(result, {
+    playReplyAudio: !useDoubaoStream,
+    deferReplyDisplay: useDoubaoStream,
+  });
+}
+
+function renderQuestions() {
+  const body = document.getElementById('questionsBody');
+  if (conversationState?.stage === 'language_gate') {
+    body.innerHTML = `
+      <div class="question active">
+        <div class="module">language / 语言</div>
+        <div class="q-text">Hi. 你好～ Do you want to talk in 中文 or English?</div>
+        <div class="choices">
+          <button class="choice" onclick="submitLanguageChoice('English')">
+            <div class="choice-text"><div>English</div></div>
+          </button>
+          <button class="choice" onclick="submitLanguageChoice('中文')">
+            <div class="choice-text"><div>中文</div></div>
+          </button>
+        </div>
+      </div>
+    `;
+    document.getElementById('questionProgress').textContent = 'language';
+    return;
+  }
+  if (!currentQuestions.length) {
+    body.innerHTML = '<span class="muted">Waiting.</span>';
+    document.getElementById('questionProgress').textContent = '0/0';
+    return;
+  }
+  const language = selectedResponseLanguage();
+  body.innerHTML = currentQuestions.map((q, index) => {
+    const answer = voiceAnswers[q.question_id];
+    const isActive = index === activeQuestionIndex;
+    const choices = visibleChoices(q);
+    const questionText = language === 'en'
+      ? `<div class="q-text">${escapeHtml(q.question_text)}</div>`
+      : `
+        <div class="q-text">${escapeHtml(q.question_text)}</div>
+        <div class="q-text zh">${escapeHtml(q.question_text_zh || '')}</div>
+      `;
+    const resultText = answer ? answerResultHtml(answer, language) : '<span class="muted">Waiting for spoken answer / 等待语音回答</span>';
+    return `
+      <div class="question ${isActive ? 'active' : ''}">
+        <div class="module">${escapeHtml(q.module_id)} ${isActive ? '· listening / 正在听' : ''}</div>
+        ${questionText}
+        <div class="choices">
+          ${choices.map(choice => {
+            const choiceText = language === 'en'
+              ? `<div>${escapeHtml(choice.text)}</div>`
+              : `
+                <div>${escapeHtml(choice.text)}</div>
+                <div class="choice-zh">${escapeHtml(choice.text_zh)}</div>
+              `;
+            return `
+            <div class="choice">
+              <div class="choice-letter">${escapeHtml(choice.id)}</div>
+              <div class="choice-text">
+                ${choiceText}
+              </div>
+            </div>
+          `}).join('')}
+        </div>
+        <div class="transcript">${escapeHtml(answer?.transcript || (isActive ? pendingTranscript || '...' : ''))}</div>
+        <div class="result">
+          ${resultText}
+        </div>
+      </div>
+    `;
+  }).join('');
+  const accepted = Object.values(voiceAnswers).filter(item => item.status === 'accepted').length;
+  document.getElementById('questionProgress').textContent = `${accepted}/${currentQuestions.length}`;
+}
+
+function visibleChoices(q) {
+  const optionA = (q.options || []).find(option => option.id === 'A') || {};
+  const optionB = (q.options || []).find(option => option.id === 'B') || {};
+  return [
+    { id: 'A', text: optionA.text || '', text_zh: optionA.text_zh || '' },
+    { id: 'B', text: optionB.text || '', text_zh: optionB.text_zh || '' },
+  ];
+}
+
+function selectedResponseLanguage() {
+  return responseLanguage || conversationState?.response_language || 'zh';
+}
+
+function answerResultHtml(answer, language) {
+  const status = `status=${escapeHtml(answer.status)} · option=${escapeHtml(answer.option_id || '')} · confidence=${escapeHtml(answer.confidence ?? '')}`;
+  if (language === 'en') {
+    const reason = answer.needs_retry
+      ? 'I did not catch that clearly. Please say it again.'
+      : (answer.reason_en || '');
+    return `
+      <span>${status}</span>
+      <span>${escapeHtml(reason)}</span>
+    `;
+  }
+  return `
+    <span>${status}</span>
+    <span>${escapeHtml(answer.reason_en || '')}</span>
+    <span>${escapeHtml(answer.needs_retry ? '没太听清，请再说一遍。' : (answer.reason_zh || ''))}</span>
+  `;
+}
+
+function playAudioBlob(blob, onEnded = null, errorState = 'speech playback failed') {
+  const url = URL.createObjectURL(blob);
+  const audio = new Audio(url);
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      URL.revokeObjectURL(url);
+    };
+    audio.addEventListener('ended', () => {
+      (async () => {
+        finish();
+        if (onEnded) await onEnded();
+        resolve();
+      })().catch(error => {
+        setVoiceState(errorState);
+        reject(error);
+      });
+    }, { once: true });
+    audio.addEventListener('error', () => {
+      finish();
+      setVoiceState(errorState);
+      reject(new Error(errorState));
+    }, { once: true });
+    audio.play().catch(error => {
+      finish();
+      setVoiceState(errorState);
+      reject(error);
+    });
+  });
+}
+
+async function startVoiceSession() {
+  if (!currentParticipant) return;
+  unlockDoubaoPlaybackForGesture();
+  if (!currentQuestions.length && !conversationState) {
+    await startConversationEntry();
+    if (doubaoStreamCaptureActive || doubaoSocket) return;
+  }
+  voiceRunActive = true;
+  document.getElementById('voiceBtn').disabled = true;
+  document.getElementById('stopVoiceBtn').disabled = false;
+  try {
+    await beginListeningForCurrentQuestion();
+  } catch (error) {
+    console.error(error);
+    voiceRunActive = false;
+    document.getElementById('voiceBtn').disabled = false;
+    syncDisplayError();
+  }
+}
+
+async function beginListeningForCurrentQuestion() {
+  const config = await getVoiceConfig().catch(() => null);
+  if (isDoubaoStreamConfig(config)) {
+    await startDoubaoStreamConversation(config);
+    return;
+  }
+  await startFileRecording();
+}
+
+function isDoubaoStreamConfig(config) {
+  return config?.provider === 'doubao' && config.conversation_stream_available;
+}
+
+async function startDoubaoStreamConversation(config, options = {}) {
+  if (!navigator.mediaDevices?.getUserMedia || !window.WebSocket) {
+    setVoiceState('doubao stream unavailable');
+    return;
+  }
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) {
+    setVoiceState('doubao stream unavailable');
+    return;
+  }
+  const { prepareTurn = !conversationState } = options;
+
+  cancelVoiceResources('user_cancel');
+  doubaoStreamClosing = false;
+  doubaoTurnHadConversation = false;
+  doubaoDiscardPlayback = false;
+  doubaoMicMutedForTts = false;
+  doubaoPcmBuffer = new Uint8Array(0);
+  doubaoPlaybackStartedAt = 0;
+  doubaoLastMicRms = 0;
+  doubaoPlaybackSpeechFrames = 0;
+  doubaoAudienceSpeechFrames = 0;
+  setVoiceState('requesting mic');
+
+  try {
+    document.getElementById('voiceBtn').disabled = true;
+    document.getElementById('stopVoiceBtn').disabled = false;
+    document.getElementById('manualSubmitBtn').disabled = true;
+    mediaStream = await navigator.mediaDevices.getUserMedia({
+      audio: {
+        channelCount: 1,
+        echoCancellation: true,
+        noiseSuppression: true,
+        autoGainControl: true,
+      },
+    });
+    voiceRunActive = true;
+  } catch (error) {
+    console.error(error);
+    setVoiceState('mic permission denied');
+    stopVoiceSession();
+    return;
+  }
+
+  try {
+    setVoiceState('connecting doubao');
+    doubaoSocket = new WebSocket(doubaoStreamUrl());
+    doubaoSocket.binaryType = 'arraybuffer';
+    doubaoSocket.addEventListener('message', event => {
+      handleDoubaoStreamMessage(event, config).catch(error => {
+        console.error(error);
+        setVoiceState('doubao stream unavailable');
+      });
+    });
+    doubaoSocket.addEventListener('close', () => {
+      if (!doubaoStreamClosing && voiceRunActive) {
+        setVoiceState('doubao stream unavailable');
+        document.getElementById('voiceBtn').disabled = false;
+        document.getElementById('stopVoiceBtn').disabled = true;
+      }
+      doubaoSocket = null;
+    });
+    doubaoSocket.addEventListener('error', error => {
+      console.error(error);
+      setVoiceState('doubao stream unavailable');
+    });
+    await waitForSocketOpen(doubaoSocket);
+    doubaoSocket.send(JSON.stringify({
+      type: 'session.start',
+      session_id: makeAttemptId('doubao-session'),
+      prepare_turn: prepareTurn,
+    }));
+    startDoubaoPcmCapture(config);
+    setVoiceState('listening');
+  } catch (error) {
+    console.error(error);
+    setVoiceState('doubao stream unavailable');
+    releaseDoubaoStreamResources('connect_failed');
+    voiceRunActive = false;
+    document.getElementById('voiceBtn').disabled = false;
+    document.getElementById('stopVoiceBtn').disabled = true;
+    document.getElementById('manualSubmitBtn').disabled = false;
+    syncDisplayError();
+  }
+}
+
+function doubaoStreamUrl() {
+  const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+  return `${protocol}//${window.location.host}/api/v1/participants/${currentParticipant.id}/conversation-stream`;
+}
+
+async function playDoubaoStreamReplyText(text, config) {
+  if (!currentParticipant || !text?.trim()) return;
+  if (!window.WebSocket || !(window.AudioContext || window.webkitAudioContext)) {
+    throw new Error('doubao stream unavailable');
+  }
+
+  cancelVoiceResources('tts_only');
+  const context = ensureDoubaoPlaybackContext();
+  doubaoStreamClosing = false;
+  doubaoTurnHadConversation = true;
+  doubaoDiscardPlayback = false;
+  doubaoMicMutedForTts = true;
+  doubaoPcmBuffer = new Uint8Array(0);
+  doubaoPlaybackStartedAt = 0;
+  doubaoLastMicRms = 0;
+  doubaoPlaybackSpeechFrames = 0;
+  doubaoAudienceSpeechFrames = 0;
+  doubaoPlaybackTime = context.currentTime || 0;
+  currentTtsDisplayText = displaySafeText(text);
+  document.getElementById('voiceBtn').disabled = true;
+  document.getElementById('stopVoiceBtn').disabled = false;
+  document.getElementById('manualSubmitBtn').disabled = true;
+  setVoiceState('doubao speaking');
+
+  let resolveClosed;
+  const closed = new Promise(resolve => {
+    resolveClosed = resolve;
+  });
+
+  try {
+    doubaoSocket = new WebSocket(doubaoStreamUrl());
+    doubaoSocket.binaryType = 'arraybuffer';
+    doubaoSocket.addEventListener('message', event => {
+      handleDoubaoStreamMessage(event, config).catch(error => {
+        console.error(error);
+        setVoiceState('doubao stream unavailable');
+        resolveClosed();
+      });
+    });
+    doubaoSocket.addEventListener('close', () => {
+      doubaoSocket = null;
+      resolveClosed();
+    }, { once: true });
+    doubaoSocket.addEventListener('error', error => {
+      console.error(error);
+      setVoiceState('doubao stream unavailable');
+      resolveClosed();
+    }, { once: true });
+
+    await waitForSocketOpen(doubaoSocket);
+    doubaoSocket.send(JSON.stringify({
+      type: 'session.start',
+      session_id: makeAttemptId('doubao-tts'),
+      prepare_turn: false,
+    }));
+    doubaoSocket.send(JSON.stringify({
+      type: 'tts.speak',
+      text,
+      response_language: selectedResponseLanguage(),
+    }));
+    scheduleDoubaoStreamClose(15000);
+    await closed;
+  } finally {
+    document.getElementById('stopVoiceBtn').disabled = true;
+    if (currentParticipant) document.getElementById('voiceBtn').disabled = false;
+    if (currentParticipant) document.getElementById('manualSubmitBtn').disabled = false;
+  }
+}
+
+function waitForSocketOpen(socket) {
+  return new Promise((resolve, reject) => {
+    if (socket.readyState === WebSocket.OPEN) {
+      resolve();
+      return;
+    }
+    socket.addEventListener('open', resolve, { once: true });
+    socket.addEventListener('error', () => reject(new Error('doubao stream unavailable')), { once: true });
+    socket.addEventListener('close', () => reject(new Error('doubao stream unavailable')), { once: true });
+  });
+}
+
+function startDoubaoPcmCapture(config) {
+  doubaoInputContext = new (window.AudioContext || window.webkitAudioContext)();
+  doubaoInputContext.resume?.().catch(() => {});
+  doubaoSource = doubaoInputContext.createMediaStreamSource(mediaStream);
+  doubaoProcessor = doubaoInputContext.createScriptProcessor(4096, 1, 1);
+  doubaoStreamCaptureActive = true;
+  doubaoAudienceSpeechFrames = 0;
+  startVoiceSessionSilenceWatch();
+  setDisplayAudienceSpeaking(true);
+  doubaoProcessor.onaudioprocess = event => {
+    const output = event.outputBuffer.getChannelData(0);
+    output.fill(0);
+    if (
+      !doubaoStreamCaptureActive ||
+      doubaoMicMutedForTts ||
+      !doubaoSocket ||
+      doubaoSocket.readyState !== WebSocket.OPEN
+    ) {
+      return;
+    }
+    const input = event.inputBuffer.getChannelData(0);
+    const micGate = evaluateDoubaoMicFrame(input);
+    if (micGate.interrupt) interruptDoubaoPlayback('local_voice');
+    const targetSampleRate = config.input_sample_rate || 16000;
+    const pcmBytes = micGate.mask
+      ? silentPcm16Bytes(input.length, doubaoInputContext.sampleRate, targetSampleRate)
+      : downsampleToPcm16Bytes(input, doubaoInputContext.sampleRate, targetSampleRate);
+    if (!pcmBytes.length) return;
+    sendDoubaoPcmBytes(pcmBytes, targetSampleRate);
+  };
+  doubaoSource.connect(doubaoProcessor);
+  doubaoProcessor.connect(doubaoInputContext.destination);
+}
+
+function finishDoubaoStreamSession() {
+  stopDoubaoCaptureOnly();
+  flushDoubaoPcmBuffer();
+  clearTimeout(doubaoCloseTimer);
+  doubaoCloseTimer = null;
+  document.getElementById('stopVoiceBtn').disabled = true;
+  setVoiceState('processing stream');
+  try {
+    doubaoSocket.send(JSON.stringify({ type: 'audio.end' }));
+  } catch (error) {
+    console.error(error);
+    setVoiceState('doubao stream unavailable');
+    releaseDoubaoStreamResources('send_failed');
+    document.getElementById('voiceBtn').disabled = false;
+  }
+}
+
+function sendDoubaoPcmBytes(bytes, sampleRate = 16000) {
+  if (!doubaoSocket || doubaoSocket.readyState !== WebSocket.OPEN || !bytes.length) return;
+  const frameBytes = Math.max(2, Math.round(sampleRate * 0.2) * 2);
+  const merged = new Uint8Array(doubaoPcmBuffer.length + bytes.length);
+  merged.set(doubaoPcmBuffer);
+  merged.set(bytes, doubaoPcmBuffer.length);
+  let offset = 0;
+  while (offset + frameBytes <= merged.length) {
+    sendDoubaoAudioFrame(merged.subarray(offset, offset + frameBytes));
+    offset += frameBytes;
+  }
+  doubaoPcmBuffer = merged.slice(offset);
+}
+
+function flushDoubaoPcmBuffer() {
+  if (doubaoPcmBuffer.length) {
+    sendDoubaoAudioFrame(doubaoPcmBuffer);
+    doubaoPcmBuffer = new Uint8Array(0);
+  }
+}
+
+function sendDoubaoAudioFrame(bytes) {
+  if (!doubaoSocket || doubaoSocket.readyState !== WebSocket.OPEN || !bytes.length) return;
+  doubaoSocket.send(bytes);
+}
+
+async function handleDoubaoStreamMessage(event, config) {
+  if (typeof event.data !== 'string') {
+    const bytes = new Uint8Array(await event.data.arrayBuffer?.() || event.data);
+    if (!doubaoDiscardPlayback) {
+      await playPcm16AudioBytes(
+        bytes,
+        doubaoOutputSampleRate || config.output_sample_rate || 24000,
+      ).catch(error => {
+        console.debug('doubao pcm playback skipped', {
+          reason: String(error?.message || error),
+        });
+        return 0;
+      });
+      if (doubaoTurnHadConversation) {
+        scheduleDoubaoStreamClose(Math.max(900, doubaoQueuedPlaybackMs() + 300));
+      }
+    }
+    return;
+  }
+  let payload;
+  try {
+    payload = JSON.parse(event.data);
+  } catch {
+    return;
+  }
+  if (payload.type === 'audio.output_config') {
+    doubaoOutputSampleRate = payload.sample_rate || 24000;
+    return;
+  }
+  if (payload.type === 'mic.muted_for_tts') {
+    doubaoMicMutedForTts = true;
+    pauseVoiceSessionSilenceWatch();
+    setVoiceState('doubao speaking');
+    syncDisplayTtsStart(payload.text || currentTtsDisplayText || conversationState?.reply_text || '');
+    return;
+  }
+  if (payload.type === 'mic.resumed_after_tts') {
+    doubaoMicMutedForTts = false;
+    setVoiceState('listening');
+    const queuedDisplayMs = Math.max(900, doubaoQueuedPlaybackMs() + 300);
+    scheduleDisplayAfterSpeech(queuedDisplayMs);
+    if (doubaoStreamCaptureActive) scheduleDisplayAudienceResume(queuedDisplayMs + 50);
+    if (doubaoStreamCaptureActive) resumeVoiceSessionSilenceWatch(queuedDisplayMs + 50);
+    return;
+  }
+  if (payload.type === 'tts.error') {
+    console.error(payload.message || 'doubao tts failed');
+    doubaoMicMutedForTts = false;
+    setVoiceState('doubao tts failed · mic listening');
+    if (doubaoStreamCaptureActive) resumeVoiceSessionSilenceWatch();
+    syncDisplayError();
+    return;
+  }
+  if (payload.type === 'asr.partial') {
+    pendingTranscript = payload.text || '';
+    if (pendingTranscript) {
+      markDisplayAudienceSpeaking();
+      markVoiceSessionAudienceActivity();
+    }
+    renderQuestions();
+    return;
+  }
+  if (payload.type === 'asr.final') {
+    pendingTranscript = payload.text || '';
+    if (pendingTranscript) {
+      markDisplayAudienceSpeaking(900);
+      markVoiceSessionAudienceActivity();
+    }
+    const transcriptEl = document.getElementById('visitorTranscript');
+    if (transcriptEl) transcriptEl.textContent = pendingTranscript ? `Visitor: ${pendingTranscript}` : '';
+    renderQuestions();
+    return;
+  }
+  if (payload.type === 'state' && payload.state === 'session.started') {
+    if (payload.conversation) {
+      doubaoTurnHadConversation = true;
+      await handleConversationResult(payload.conversation, {
+        playReplyAudio: false,
+        keepVoiceActive: true,
+        deferReplyDisplay: true,
+      });
+    }
+    setVoiceState('listening');
+    return;
+  }
+  if (payload.type === 'conversation' && payload.conversation) {
+    doubaoTurnHadConversation = true;
+    await handleConversationResult(payload.conversation, {
+      playReplyAudio: false,
+      keepVoiceActive: true,
+      deferReplyDisplay: true,
+    });
+    scheduleDoubaoStreamClose(15000);
+    return;
+  }
+  if (payload.type === 'score' && payload.food_allocation) {
+    renderAssignment(payload.food_allocation);
+    await refreshQueue();
+    return;
+  }
+  if (payload.type === 'error') {
+    console.error(payload.message || 'doubao stream unavailable');
+    setVoiceState('doubao stream unavailable');
+    releaseDoubaoStreamResources('server_error');
+    document.getElementById('voiceBtn').disabled = false;
+    document.getElementById('stopVoiceBtn').disabled = true;
+    syncDisplayError();
+    return;
+  }
+}
+
+function scheduleDoubaoStreamClose(delayMs) {
+  clearTimeout(doubaoCloseTimer);
+  doubaoCloseTimer = null;
+  if (doubaoStreamCaptureActive) return;
+  doubaoCloseTimer = setTimeout(() => {
+    releaseDoubaoStreamResources('turn_complete');
+  }, delayMs);
+}
+
+function stopDoubaoCaptureOnly() {
+  doubaoStreamCaptureActive = false;
+  stopVoiceSessionSilenceWatch();
+  setDisplayAudienceSpeaking(false);
+  if (doubaoProcessor) {
+    try { doubaoProcessor.disconnect(); } catch {}
+    doubaoProcessor.onaudioprocess = null;
+  }
+  if (doubaoSource) {
+    try { doubaoSource.disconnect(); } catch {}
+  }
+  if (mediaStream) mediaStream.getTracks().forEach(track => track.stop());
+  if (doubaoInputContext) doubaoInputContext.close().catch(() => {});
+  doubaoProcessor = null;
+  doubaoSource = null;
+  doubaoInputContext = null;
+  mediaStream = null;
+}
+
+function releaseDoubaoStreamResources(reason = 'user_cancel') {
+  clearTimeout(doubaoCloseTimer);
+  doubaoCloseTimer = null;
+  stopVoiceSessionSilenceWatch();
+  clearDisplaySpeechFallback();
+  clearDisplayAfterSpeechTimer();
+  clearDisplayAudienceResumeTimer();
+  currentTtsDisplayText = '';
+  clearDoubaoInterruptResetTimer();
+  stopDoubaoPlayback(reason);
+  stopDoubaoCaptureOnly();
+  if (doubaoSocket) {
+    doubaoStreamClosing = true;
+    if (doubaoSocket.readyState === WebSocket.OPEN) {
+      try { doubaoSocket.send(JSON.stringify({ type: 'session.cancel', reason })); } catch {}
+    }
+    try { doubaoSocket.close(); } catch {}
+  }
+  doubaoSocket = null;
+  doubaoTurnHadConversation = false;
+  doubaoDiscardPlayback = false;
+  doubaoMicMutedForTts = false;
+  doubaoPcmBuffer = new Uint8Array(0);
+  doubaoPlaybackStartedAt = 0;
+  doubaoLastMicRms = 0;
+  doubaoPlaybackSpeechFrames = 0;
+  doubaoAudienceSpeechFrames = 0;
+}
+
+function downsampleToPcm16Bytes(input, inputSampleRate, outputSampleRate) {
+  const ratio = inputSampleRate / outputSampleRate;
+  const outputLength = Math.max(0, Math.floor(input.length / ratio));
+  const buffer = new ArrayBuffer(outputLength * 2);
+  const view = new DataView(buffer);
+  for (let index = 0; index < outputLength; index += 1) {
+    const start = Math.floor(index * ratio);
+    const end = Math.min(input.length, Math.floor((index + 1) * ratio));
+    let sum = 0;
+    const count = Math.max(1, end - start);
+    for (let sourceIndex = start; sourceIndex < end; sourceIndex += 1) {
+      sum += input[sourceIndex];
+    }
+    const sample = Math.max(-1, Math.min(1, sum / count));
+    view.setInt16(index * 2, sample < 0 ? sample * 0x8000 : sample * 0x7fff, true);
+  }
+  return new Uint8Array(buffer);
+}
+
+function silentPcm16Bytes(inputLength, inputSampleRate, outputSampleRate) {
+  const ratio = inputSampleRate / outputSampleRate;
+  const outputLength = Math.max(0, Math.floor(inputLength / ratio));
+  return new Uint8Array(outputLength * 2);
+}
+
+async function playPcm16AudioBytes(bytes, sampleRate = 24000) {
+  if (bytes.length < 2) return 0;
+  const context = ensureDoubaoPlaybackContext();
+  await context.resume?.();
+  if (context.state === 'suspended') {
+    throw new Error('audio context suspended');
+  }
+  const sampleCount = Math.floor(bytes.length / 2);
+  const audioBuffer = context.createBuffer(1, sampleCount, sampleRate);
+  const channel = audioBuffer.getChannelData(0);
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  for (let index = 0; index < sampleCount; index += 1) {
+    channel[index] = view.getInt16(index * 2, true) / 32768;
+  }
+  const source = context.createBufferSource();
+  source.buffer = audioBuffer;
+  source.connect(context.destination);
+  const startAt = Math.max(context.currentTime, doubaoPlaybackTime);
+  const wasPlaybackIdle = doubaoPlaybackSources.size === 0;
+  doubaoPlaybackSources.add(source);
+  if (wasPlaybackIdle) doubaoPlaybackStartedAt = performance.now();
+  source.onended = () => {
+    doubaoPlaybackSources.delete(source);
+    if (!doubaoPlaybackSources.size) {
+      doubaoPlaybackStartedAt = 0;
+      doubaoPlaybackSpeechFrames = 0;
+    }
+  };
+  source.start(startAt);
+  doubaoPlaybackTime = startAt + audioBuffer.duration;
+  return audioBuffer.duration * 1000;
+}
+
+function evaluateDoubaoMicFrame(input) {
+  const rms = floatRms(input);
+  doubaoLastMicRms = rms;
+  if (rms >= DOUBAO_STREAM.audienceActivityRms) {
+    doubaoAudienceSpeechFrames += 1;
+  } else {
+    doubaoAudienceSpeechFrames = 0;
+  }
+  if (doubaoAudienceSpeechFrames >= DOUBAO_STREAM.audienceActivityFrames) {
+    markVoiceSessionAudienceActivity();
+  }
+  if (!doubaoPlaybackSources.size || doubaoDiscardPlayback) {
+    doubaoPlaybackSpeechFrames = 0;
+    return { mask: false, interrupt: false };
+  }
+
+  if (rms >= DOUBAO_STREAM.playbackMicForwardRms) {
+    doubaoPlaybackSpeechFrames += 1;
+  } else {
+    doubaoPlaybackSpeechFrames = 0;
+  }
+
+  const userLikelySpeaking =
+    doubaoPlaybackSpeechFrames >= DOUBAO_STREAM.playbackMicForwardFrames;
+  return {
+    mask: !userLikelySpeaking,
+    interrupt: DOUBAO_STREAM.localInterruptEnabled && userLikelySpeaking,
+  };
+}
+
+function interruptDoubaoPlayback(reason) {
+  const now = performance.now();
+  stopDoubaoPlayback(reason);
+  doubaoDiscardPlayback = true;
+  scheduleDoubaoInterruptReset();
+  clearTimeout(doubaoCloseTimer);
+  doubaoCloseTimer = null;
+  if (
+    doubaoSocket &&
+    doubaoSocket.readyState === WebSocket.OPEN &&
+    now - doubaoLastInterruptAt > 450
+  ) {
+    doubaoLastInterruptAt = now;
+    try {
+      doubaoSocket.send(JSON.stringify({ type: 'barge_in', reason }));
+    } catch (error) {
+      console.debug('doubao interrupt send failed', {
+        reason: String(error?.message || error),
+      });
+    }
+  }
+}
+
+function scheduleDoubaoInterruptReset() {
+  clearDoubaoInterruptResetTimer();
+  doubaoInterruptResetTimer = setTimeout(() => {
+    doubaoDiscardPlayback = false;
+    doubaoInterruptResetTimer = null;
+  }, DOUBAO_STREAM.interruptResetMs);
+}
+
+function clearDoubaoInterruptResetTimer() {
+  if (doubaoInterruptResetTimer) clearTimeout(doubaoInterruptResetTimer);
+  doubaoInterruptResetTimer = null;
+}
+
+function stopDoubaoPlayback(reason = 'stop') {
+  for (const source of doubaoPlaybackSources) {
+    try { source.stop(0); } catch {}
+  }
+  doubaoPlaybackSources.clear();
+  doubaoPlaybackStartedAt = 0;
+  doubaoPlaybackSpeechFrames = 0;
+  if (doubaoPlaybackContext && doubaoPlaybackContext.state !== 'closed') {
+    doubaoPlaybackTime = doubaoPlaybackContext.currentTime || 0;
+  } else {
+    doubaoPlaybackTime = 0;
+  }
+  console.debug('doubao playback stopped', { reason });
+}
+
+function doubaoQueuedPlaybackMs() {
+  if (!doubaoPlaybackContext || doubaoPlaybackContext.state === 'closed') return 0;
+  return Math.max(0, (doubaoPlaybackTime - doubaoPlaybackContext.currentTime) * 1000);
+}
+
+function floatRms(input) {
+  let sum = 0;
+  for (let index = 0; index < input.length; index += 1) {
+    sum += input[index] * input[index];
+  }
+  return Math.sqrt(sum / Math.max(1, input.length));
+}
+
+function ensureDoubaoPlaybackContext() {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) throw new Error('doubao stream unavailable');
+  if (!doubaoPlaybackContext || doubaoPlaybackContext.state === 'closed') {
+    doubaoPlaybackContext = new AudioCtx();
+    doubaoPlaybackTime = doubaoPlaybackContext.currentTime || 0;
+  }
+  return doubaoPlaybackContext;
+}
+
+function unlockDoubaoPlaybackForGesture() {
+  try {
+    const context = ensureDoubaoPlaybackContext();
+    const buffer = context.createBuffer(1, 1, context.sampleRate || 24000);
+    const source = context.createBufferSource();
+    source.buffer = buffer;
+    source.connect(context.destination);
+    source.start(0);
+    context.resume?.().catch(error => {
+      console.debug('doubao audio unlock failed', {
+        reason: String(error?.message || error),
+      });
+    });
+  } catch (error) {
+    console.debug('doubao audio context unavailable', {
+      reason: String(error?.message || error),
+    });
+  }
+}
+
+function stopVoiceSession() {
+  if (doubaoSocket && doubaoSocket.readyState === WebSocket.OPEN && doubaoStreamCaptureActive) {
+    finishDoubaoStreamSession();
+    return;
+  }
+  voiceRunActive = false;
+  cancelVoiceResources('user_cancel');
+  document.getElementById('stopVoiceBtn').disabled = true;
+  if (currentParticipant) document.getElementById('voiceBtn').disabled = false;
+}
+
+function cancelVoiceResources(reason = 'user_cancel') {
+  stopVoiceSessionSilenceWatch();
+  clearVadHelpers();
+  setDisplayAudienceSpeaking(false);
+  releaseDoubaoStreamResources(reason);
+  if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+    recordingCancelled = true;
+    recordingStopReason = reason;
+    recordingStopRequested = true;
+    try { mediaRecorder.stop(); } catch { releaseAudioOnlyResources(); }
+  } else {
+    releaseAudioOnlyResources();
+  }
+}
+
+async function startFileRecording() {
+  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+    setVoiceState('browser voice unavailable');
+    return;
+  }
+  cancelVoiceResources('user_cancel');
+  setVoiceState('requesting mic');
+
+  try {
+    document.getElementById('voiceBtn').disabled = true;
+    document.getElementById('stopVoiceBtn').disabled = false;
+    mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  } catch (error) {
+    console.error(error);
+    setVoiceState('mic permission denied');
+    stopVoiceSession();
+    return;
+  }
+
+  try {
+    activeRecordingMimeType = preferredRecordingMimeType();
+    const options = activeRecordingMimeType ? { mimeType: activeRecordingMimeType } : {};
+    mediaRecorder = new MediaRecorder(mediaStream, options);
+    audioChunks = [];
+    recordingCancelled = false;
+    recordingStopReason = 'recording';
+    recordingStopRequested = false;
+    recordingStartedAt = performance.now();
+    mediaRecorder.addEventListener('dataavailable', event => {
+      if (event.data && event.data.size) audioChunks.push(event.data);
+    });
+    mediaRecorder.addEventListener('stop', handleFileRecordingStop, { once: true });
+    mediaRecorder.start(200);
+    setVoiceState('recording');
+    setDisplayAudienceSpeaking(true);
+    startVoiceSessionSilenceWatch();
+    console.debug('voice recording started', {
+      mime_type: activeRecordingMimeType || mediaRecorder.mimeType || 'default',
+    });
+  } catch (error) {
+    console.error(error);
+    setVoiceState('recording failed');
+    cancelVoiceResources('user_cancel');
+    return;
+  }
+
+  try {
+    startVadMonitor();
+  } catch (error) {
+    console.debug('voice vad unavailable; using fallback timer', {
+      reason: String(error?.message || error),
+    });
+    startVadFallbackTimer('vad_failed_fallback_timeout');
+  }
+}
+
+function preferredRecordingMimeType() {
+  const candidates = [
+    'audio/webm;codecs=opus',
+    'audio/webm',
+    'audio/mp4',
+    'audio/mpeg',
+    'audio/wav',
+  ];
+  return candidates.find(type => MediaRecorder.isTypeSupported(type)) || '';
+}
+
+function startVadMonitor() {
+  audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  const source = audioContext.createMediaStreamSource(mediaStream);
+  analyser = audioContext.createAnalyser();
+  analyser.fftSize = 2048;
+  source.connect(analyser);
+
+  const data = new Uint8Array(analyser.fftSize);
+  const samples = [];
+  let noiseFloor = 0.02;
+  let threshold = 0.05;
+  let calibrated = false;
+  let speechStartedAt = null;
+  let lastSpeechAt = null;
+  let speechMs = 0;
+  let lastFrameAt = performance.now();
+
+  const tick = () => {
+    try {
+      if (!analyser || !mediaRecorder || mediaRecorder.state === 'inactive') return;
+      const now = performance.now();
+      const elapsed = now - recordingStartedAt;
+      const delta = now - lastFrameAt;
+      lastFrameAt = now;
+      const rms = currentRms(analyser, data);
+
+      if (!calibrated) {
+        samples.push(rms);
+        if (elapsed >= VAD.calibrationMs) {
+          const avg = samples.reduce((sum, item) => sum + item, 0) / Math.max(samples.length, 1);
+          noiseFloor = Math.max(avg, 0.012);
+          threshold = Math.max(0.035, noiseFloor + 0.025, noiseFloor * 2.2);
+          calibrated = true;
+          console.debug('voice vad calibrated', { noise_floor: noiseFloor, threshold });
+        }
+        vadFrame = requestAnimationFrame(tick);
+        return;
+      }
+
+      const speaking = rms > threshold;
+      if (speaking) {
+        markDisplayAudienceSpeaking();
+        markVoiceSessionAudienceActivity();
+        if (speechStartedAt === null) speechStartedAt = now;
+        lastSpeechAt = now;
+        speechMs += delta;
+      }
+
+      if (speechStartedAt === null && elapsed >= VAD.noSpeechTimeoutMs) {
+        handleVoiceSessionSilenceTimeout();
+        return;
+      }
+      if (speechStartedAt !== null && elapsed >= VAD.maxRecordingMs) {
+        stopRecordingForUpload('max_duration');
+        return;
+      }
+      if (
+        speechStartedAt !== null &&
+        speechMs >= VAD.minSpeechMs &&
+        lastSpeechAt !== null &&
+        now - lastSpeechAt >= VAD.silenceMs
+      ) {
+        stopRecordingForUpload('vad_silence');
+        return;
+      }
+      vadFrame = requestAnimationFrame(tick);
+    } catch (error) {
+      console.debug('voice vad failed during recording; using fallback timer', {
+        reason: String(error?.message || error),
+      });
+      startVadFallbackTimer('vad_failed_fallback_timeout');
+    }
+  };
+  vadFrame = requestAnimationFrame(tick);
+}
+
+function currentRms(node, data) {
+  node.getByteTimeDomainData(data);
+  let sum = 0;
+  for (const value of data) {
+    const centered = (value - 128) / 128;
+    sum += centered * centered;
+  }
+  return Math.sqrt(sum / data.length);
+}
+
+function stopRecordingForUpload(reason = 'manual_finish') {
+  if (!mediaRecorder || mediaRecorder.state === 'inactive' || recordingStopRequested) return;
+  recordingCancelled = false;
+  recordingStopReason = reason;
+  recordingStopRequested = true;
+  clearVadHelpers();
+  stopVoiceSessionSilenceWatch();
+  setDisplayAudienceSpeaking(false);
+  setVoiceState('stopping');
+  console.debug('voice recording stopping', { reason });
+  try { mediaRecorder.requestData(); } catch {}
+  try {
+    mediaRecorder.stop();
+  } catch (error) {
+    console.debug('voice recorder stop failed', { reason: String(error?.message || error) });
+    releaseAudioOnlyResources();
+    setVoiceState('没太听清，请再说一遍');
+  }
+}
+
+function startVadFallbackTimer(reason) {
+  if (vadFrame) cancelAnimationFrame(vadFrame);
+  vadFrame = null;
+  if (vadFallbackTimer) clearTimeout(vadFallbackTimer);
+  const elapsed = performance.now() - recordingStartedAt;
+  const remaining = Math.max(0, VAD.maxRecordingMs - elapsed);
+  vadFallbackTimer = setTimeout(() => stopRecordingForUpload(reason), remaining);
+}
+
+function clearVadHelpers() {
+  if (vadFrame) cancelAnimationFrame(vadFrame);
+  if (vadFallbackTimer) clearTimeout(vadFallbackTimer);
+  vadFrame = null;
+  vadFallbackTimer = null;
+}
+
+function resetRecordingState() {
+  recordingCancelled = false;
+  recordingStopReason = 'idle';
+  recordingStopRequested = false;
+  activeRecordingMimeType = '';
+}
+
+async function handleFileRecordingStop() {
+  const cancelled = recordingCancelled;
+  const stopReason = recordingStopReason || 'unknown';
+  const chunks = audioChunks.slice();
+  const mimeType = activeRecordingMimeType || chunks[0]?.type || 'audio/webm';
+  const durationMs = Math.round(performance.now() - recordingStartedAt);
+  clearVadHelpers();
+  releaseAudioOnlyResources();
+  mediaRecorder = null;
+  audioChunks = [];
+  document.getElementById('stopVoiceBtn').disabled = true;
+  const debugData = {
+    reason: stopReason,
+    chunks: chunks.length,
+    duration_ms: durationMs,
+    mime_type: mimeType,
+  };
+  if (cancelled || stopReason === 'user_cancel') {
+    console.debug('voice recording discarded', debugData);
+    resetRecordingState();
+    return;
+  }
+  if (!chunks.length) {
+    console.debug('voice recording stopped with no chunks', debugData);
+    resetRecordingState();
+    setVoiceState('没太听清，请再说一遍');
+    document.getElementById('voiceBtn').disabled = false;
+    return;
+  }
+  const blob = new Blob(chunks, { type: mimeType });
+  console.debug('voice recording ready to upload', {
+    ...debugData,
+    blob_size: blob.size,
+  });
+  resetRecordingState();
+  await submitAudioBlob(blob, mimeType, durationMs);
+}
+
+function releaseAudioOnlyResources() {
+  if (mediaStream) mediaStream.getTracks().forEach(track => track.stop());
+  if (audioContext) audioContext.close().catch(() => {});
+  mediaStream = null;
+  audioContext = null;
+  analyser = null;
+}
+
+async function submitAudioBlob(blob, mimeType, durationMs) {
+  if (!currentParticipant) return;
+  setVoiceState('uploading audio');
+  try {
+    const audioBase64 = await blobToBase64(blob);
+    const result = await api(
+      `/api/v1/participants/${currentParticipant.id}/conversation-audio`,
+      {
+        method: 'POST',
+        body: JSON.stringify({
+          audio_base64: audioBase64,
+          mime_type: mimeType,
+          duration_ms: durationMs,
+          attempt_id: makeAttemptId('conversation'),
+          detected_language: responseLanguage || null,
+          include_audio: true,
+        }),
+      },
+    );
+    await handleConversationResult(result);
+  } catch (error) {
+    console.error(error);
+    setVoiceState('stt upload failed');
+    document.getElementById('voiceBtn').disabled = false;
+    syncDisplayError();
+  }
+}
+
+function blobToBase64(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      const value = String(reader.result || '');
+      resolve(value.includes(',') ? value.split(',', 2)[1] : value);
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(blob);
+  });
+}
+
+function makeAttemptId(questionId) {
+  if (window.crypto?.randomUUID) return window.crypto.randomUUID();
+  return `${questionId}-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+}
+
+async function submitManualTranscript() {
+  const transcript = document.getElementById('manualTranscript').value.trim();
+  if (!transcript) return;
+  unlockDoubaoPlaybackForGesture();
+  document.getElementById('manualTranscript').value = '';
+  await submitTranscript(transcript);
+}
+
+async function submitLanguageChoice(choice) {
+  if (!currentParticipant || conversationState?.stage !== 'language_gate') return;
+  unlockDoubaoPlaybackForGesture();
+  await submitTranscript(choice);
+}
+
+async function submitTranscript(transcript) {
+  if (!currentParticipant) return;
+  setVoiceState('interpreting');
+  const config = await getVoiceConfig().catch(() => null);
+  const useDoubaoStream = isDoubaoStreamConfig(config);
+  const result = await api(`/api/v1/participants/${currentParticipant.id}/conversation-turn`, {
+    method: 'POST',
+    body: JSON.stringify({
+      transcript,
+      include_audio: !useDoubaoStream,
+    }),
+  });
+  await handleConversationResult(result, {
+    playReplyAudio: !useDoubaoStream,
+    deferReplyDisplay: useDoubaoStream,
+  });
+  if (useDoubaoStream && result.reply_text) {
+    await playDoubaoStreamReplyText(result.reply_text, config).catch(error => {
+      console.error(error);
+      setVoiceState('doubao stream unavailable');
+    });
+  }
+}
+
+async function handleConversationResult(result, options = {}) {
+  const {
+    playReplyAudio = true,
+    keepVoiceActive = false,
+    deferReplyDisplay = false,
+  } = options;
+  conversationState = result;
+  if (result.response_language) responseLanguage = result.response_language;
+  pendingTranscript = '';
+  renderConversation(result);
+  if (!result.participant_deleted) {
+    await refreshParticipantDetail();
+  }
+  if (result.assignment) {
+    renderAssignment(result.assignment);
+    await refreshQueue();
+  }
+  if (!result.assignment && result.reply_text && !deferReplyDisplay) {
+    if (shouldShowQuestionDuringTts()) {
+      syncDisplayQuestion(true);
+    } else {
+      syncDisplayRobotSpeaking(result.reply_text);
+    }
+  } else if (!result.assignment) {
+    if (deferReplyDisplay && doubaoMicMutedForTts) {
+      syncDisplayCurrentTtsSpeaking();
+    } else {
+      syncDisplayQuestion();
+    }
+  }
+  syncDisplayFormalAnswerGreeting(result);
+  setVoiceState(`${result.stage} · ${result.answered_count}/${result.total_questions}`);
+  if (playReplyAudio && result.reply_audio_base64) {
+    await playAudioBase64(
+      result.reply_audio_base64,
+      result.reply_audio_mime_type || 'audio/mpeg',
+      'reply playback failed',
+    ).catch(error => {
+      console.debug('conversation reply playback skipped', {
+        reason: String(error?.message || error),
+      });
+    });
+    syncDisplayAfterSpeech();
+  } else if (result.reply_text && !keepVoiceActive && !deferReplyDisplay) {
+    window.setTimeout(syncDisplayAfterSpeech, 2200);
+  }
+  if (result.participant_deleted || result.next_action === 'end_session') {
+    voiceRunActive = false;
+    document.getElementById('stopVoiceBtn').disabled = true;
+    document.getElementById('voiceBtn').disabled = true;
+    document.getElementById('manualSubmitBtn').disabled = true;
+    if (!result.assignment) scheduleDisplayStandby(3600);
+    return;
+  }
+  if (keepVoiceActive) {
+    voiceRunActive = true;
+    document.getElementById('stopVoiceBtn').disabled = false;
+    document.getElementById('voiceBtn').disabled = true;
+    document.getElementById('manualSubmitBtn').disabled = true;
+    return;
+  }
+  voiceRunActive = false;
+  document.getElementById('stopVoiceBtn').disabled = true;
+  document.getElementById('voiceBtn').disabled = false;
+  document.getElementById('manualSubmitBtn').disabled = false;
+}
+
+function renderConversation(result) {
+  const view = document.getElementById('conversationView');
+  view.classList.remove('hidden');
+  document.getElementById('conversationStage').textContent =
+    `${result.stage} · next=${result.next_action}`;
+  document.getElementById('shopkeeperReply').textContent = result.reply_text || '';
+  document.getElementById('visitorTranscript').textContent =
+    result.transcript ? `Visitor: ${result.transcript}` : '';
+  document.getElementById('conversationProgress').textContent =
+    `answered=${result.answered_count}/${result.total_questions}`;
+  document.getElementById('conversationQuestion').textContent =
+    result.current_question_text ? `current: ${result.current_question_text}` : '';
+}
+
+async function refreshParticipantDetail() {
+  if (!currentParticipant) return;
+  const detail = await api(`/api/v1/participants/${currentParticipant.id}`);
+  currentQuestions = detail.draws || [];
+  voiceAnswers = answersFromDetail(detail);
+  activeQuestionIndex = resultQuestionIndex(conversationState) ?? firstUnansweredIndex();
+  renderQuestions();
+  if (detail.assignment) renderAssignment(detail.assignment);
+}
+
+function answersFromDetail(detail) {
+  const latestInterpretation = {};
+  for (const item of detail.voice_interpretations || []) {
+    latestInterpretation[item.question_id] = item;
+  }
+  const answers = {};
+  for (const item of Object.values(latestInterpretation)) {
+    answers[item.question_id] = {
+      status: item.status,
+      option_id: item.inferred_option_id || '',
+      confidence: item.llm_confidence ?? '',
+      transcript: item.transcript || '',
+      reason_zh: item.reason_zh || '',
+      reason_en: item.reason_en || '',
+      needs_retry: item.status !== 'accepted',
+    };
+  }
+  for (const answer of detail.answers || []) {
+    const item = latestInterpretation[answer.question_id] || {};
+    answers[answer.question_id] = {
+      status: 'accepted',
+      option_id: answer.option_id,
+      confidence: item.llm_confidence ?? '',
+      transcript: item.transcript || '',
+      reason_zh: item.reason_zh || '',
+      reason_en: item.reason_en || '',
+      needs_retry: false,
+    };
+  }
+  return answers;
+}
+
+function resultQuestionIndex(result) {
+  if (!result?.current_question_id) return null;
+  const index = currentQuestions.findIndex(q => q.question_id === result.current_question_id);
+  return index === -1 ? null : index;
+}
+
+function playAudioBase64(audioBase64, mimeType, errorState) {
+  const binary = atob(audioBase64);
+  const bytes = new Uint8Array(binary.length);
+  for (let index = 0; index < binary.length; index += 1) {
+    bytes[index] = binary.charCodeAt(index);
+  }
+  return playAudioBlob(new Blob([bytes], { type: mimeType }), null, errorState);
+}
+
+function firstUnansweredIndex() {
+  const index = currentQuestions.findIndex(q => voiceAnswers[q.question_id]?.status !== 'accepted');
+  return index === -1 ? currentQuestions.length : index;
+}
+
+function renderAssignment(assignment) {
+  document.getElementById('assignmentBand').classList.remove('hidden');
+  document.getElementById('assignmentCode').textContent = currentParticipant.public_code;
+  document.getElementById('foodLabel').textContent = assignment.food_label;
+  document.getElementById('foodLabelZh').textContent =
+    selectedResponseLanguage() === 'en' ? '' : (foodZh[assignment.food_code] || assignment.food_label);
+  document.getElementById('scoreLine').textContent =
+    `ai_trace=${assignment.ai_trace_score} · relational=${assignment.relational_score}`;
+  syncDisplayResult(assignment);
+}
+
+async function refreshQueue() {
+  const items = await api('/api/v1/staff-queue');
+  const body = document.getElementById('queueBody');
+  body.innerHTML = items.map(item => `
+    <tr>
+      <td class="code">${escapeHtml(item.public_code)}</td>
+      <td>${escapeHtml(item.final_food_label)}</td>
+      <td><span class="pill">${escapeHtml(item.status)}</span></td>
+      <td class="row">
+        ${item.status === 'pending' ? `<button onclick="queueStatus(${item.id}, 'preparing')">Prep</button>` : ''}
+        ${item.status !== 'served' ? `<button class="primary" onclick="queueStatus(${item.id}, 'served')">Served</button>` : ''}
+      </td>
+    </tr>
+  `).join('') || `<tr><td colspan="4" class="muted">Empty.</td></tr>`;
+}
+
+async function queueStatus(id, status) {
+  await api(`/api/v1/staff-queue/${id}`, {
+    method: 'PATCH',
+    body: JSON.stringify({ status }),
+  });
+  await refreshQueue();
+}
+
+function setVoiceState(text) {
+  document.getElementById('voiceState').textContent = text;
+}
+
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function handleLanguageGateShortcut(event) {
+  if (!currentParticipant || conversationState?.stage !== 'language_gate') return;
+  const target = event.target;
+  if (target?.tagName === 'INPUT' || target?.tagName === 'TEXTAREA' || target?.isContentEditable) {
+    return;
+  }
+  const key = String(event.key || '').toLowerCase();
+  if (key === 'e') {
+    event.preventDefault();
+    submitLanguageChoice('English').catch(error => {
+      console.error(error);
+      setVoiceState('language selection failed');
+    });
+  } else if (key === 'c') {
+    event.preventDefault();
+    submitLanguageChoice('中文').catch(error => {
+      console.error(error);
+      setVoiceState('language selection failed');
+    });
+  }
+}
+
+document.addEventListener('keydown', handleLanguageGateShortcut);
+
+initializeHardwareButtonControls();
+initializeDisplayWakeChannel();
+syncDisplayStandby();
+pollHealth();
+refreshQueue();
+setInterval(pollHealth, 4000);
+setInterval(refreshQueue, 6000);
+</script>
+</body>
+</html>

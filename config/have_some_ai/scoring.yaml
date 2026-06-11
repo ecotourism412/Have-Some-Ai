@@ -1,0 +1,47 @@
+axes:
+  soup_salad:
+    label: "Soup / salad"
+  normal_aimiao:
+    label: "Normal / Ai Miao"
+
+foods:
+  soup:
+    label: "Soup"
+    aimiao: false
+    form: "soup"
+  salad:
+    label: "Salad"
+    aimiao: false
+    form: "salad"
+  aimiao_soup:
+    label: "Ai Miao soup"
+    aimiao: true
+    form: "soup"
+  aimiao_salad:
+    label: "Ai Miao salad"
+    aimiao: true
+    form: "salad"
+
+observation_weights:
+  smiled:
+    ai_trace: 0.1
+    relational: 0.1
+  hesitated_long:
+    ai_trace: 0.3
+    relational: 0.2
+  looked_away:
+    ai_trace: 0.0
+    relational: -0.2
+  stayed_over_90s:
+    ai_trace: 0.3
+    relational: 0.1
+  stepped_back:
+    ai_trace: 0.1
+    relational: -0.3
+  leaned_in:
+    ai_trace: 0.1
+    relational: 0.3
+
+safety:
+  enabled: true
+  notes: "Safety flags are recorded first. Food overrides should be applied by staff before serving. Observation weights are retained for export only in the current two-question assignment flow."

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1180" viewBox="0 0 2200 1180">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2f7f4"/>
+      <stop offset="1" stop-color="#dce9e2"/>
+    </linearGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#5f746c" flood-opacity="0.18"/>
+    </filter>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "STHeiti", "Microsoft YaHei", sans-serif; letter-spacing: 0; }
+    </style>
+  </defs>
+  <rect width="2200" height="1180" fill="url(#bg)"/>
+  <circle cx="1850" cy="155" r="255" fill="#bdd0c7" opacity="0.25"/>
+  <circle cx="310" cy="1040" r="330" fill="#c8d8d0" opacity="0.25"/>
+
+<text x="1100.0" y="92.0" text-anchor="middle" font-size="58" font-weight="800" fill="#17332b">整点艾 Development 双层时间轴</text>
+<text x="1100.0" y="144.0" text-anchor="middle" font-size="30" font-weight="500" fill="#4c665d">上层：技术制作｜下层：机制生成｜同一列表示同一开发阶段</text>
+<rect x="70.0" y="280.0" width="56.0" height="110.0" rx="28" fill="#24765e" stroke="#24765e" stroke-width="0" opacity="1"/>
+<text transform="translate(106 372) rotate(-90)" text-anchor="middle" font-size="31" font-weight="800" fill="#ffffff">技术制作</text>
+<rect x="70.0" y="745.0" width="56.0" height="110.0" rx="28" fill="#82978d" stroke="#82978d" stroke-width="0" opacity="1"/>
+<text transform="translate(106 837) rotate(-90)" text-anchor="middle" font-size="31" font-weight="800" fill="#ffffff">机制生成</text>
+<line x1="165" y1="575" x2="2035" y2="575" stroke="#78948a" stroke-width="7" stroke-linecap="round" opacity="0.7"/>
+<text x="1100.0" y="530.0" text-anchor="middle" font-size="34" font-weight="800" fill="#355c50">从规则系统 → 对话系统 → 语音身体 → 展览装置</text>
+<line x1="304.2" y1="410.0" x2="304.2" y2="548" stroke="#94aaa1" stroke-width="3" stroke-dasharray="8 10" opacity="0.75"/>
+<line x1="304.2" y1="602" x2="304.2" y2="710.0" stroke="#94aaa1" stroke-width="3" stroke-dasharray="8 10" opacity="0.75"/>
+<g filter="url(#shadow)"><rect x="161.7" y="245.0" width="285.0" height="165.0" rx="24" fill="#f8fbf9" stroke="#b8cec5" stroke-width="3" opacity="1"/></g>
+<text x="304.2" y="293.0" text-anchor="middle" font-size="29" font-weight="800" fill="#184237">1 概念成形</text>
+<text x="304.2" y="339.0" text-anchor="middle" font-size="28" font-weight="500" fill="#283d36">项目结构</text>
+<text x="304.2" y="378.0" text-anchor="middle" font-size="28" font-weight="500" fill="#283d36">规则 / 配置 / 文档</text>
+<circle cx="304.2" cy="575" r="29" fill="#f7fbf8" stroke="#28725e" stroke-width="5"/>
+<text x="304.2" y="585.0" text-anchor="middle" font-size="30" font-weight="800" fill="#28725e">1</text>
+<text x="304.2" y="650.0" text-anchor="middle" font-size="29" font-weight="800" fill="#244a40">1 概念成形</text>
+<g filter="url(#shadow)"><rect x="161.7" y="710.0" width="285.0" height="165.0" rx="24" fill="#edf5f0" stroke="#b4c8bf" stroke-width="3" opacity="1"/></g>
+<text x="304.2" y="758.0" text-anchor="middle" font-size="29" font-weight="800" fill="#4b5b54">1 概念成形</text>
+<text x="304.2" y="804.0" text-anchor="middle" font-size="28" font-weight="500" fill="#37453f">不是点餐机</text>
+<text x="304.2" y="843.0" text-anchor="middle" font-size="28" font-weight="500" fill="#37453f">是可被投射的店主</text>
+<line x1="622.5" y1="410.0" x2="622.5" y2="548" stroke="#94aaa1" stroke-width="3" stroke-dasharray="8 10" opacity="0.75"/>
+<line x1="622.5" y1="602" x2="622.5" y2="710.0" stroke="#94aaa1" stroke-width="3" stroke-dasharray="8 10" opacity="0.75"/>
+<g filter="url(#shadow)"><rect x="480.0" y="245.0" width="285.0" height="165.0" rx="24" fill="#f8fbf9" stroke="#b8cec5" stroke-width="3" opacity="1"/></g>
+<text x="622.5" y="293.0" text-anchor="middle" font-size="29" font-weight="800" fill="#184237">2 规则闭环</text>
+<text x="622.5" y="339.0" text-anchor="middle" font-size="28" font-weight="500" fill="#283d36">题库 + A/B</text>
+<text x="622.5" y="378.0" text-anchor="middle" font-size="28" font-weight="500" fill="#283d36">四种食物 + 队列</text>
+<circle cx="622.5" cy="575" r="29" fill="#f7fbf8" stroke="#28725e" stroke-width="5"/>
+<text x="622.5" y="585.0" text-anchor="middle" font-size="30" font-weight="800" fill="#28725e">2</text>
+<text x="622.5" y="650.0" text-anchor="middle" font-size="29" font-weight="800" fill="#244a40">2 规则闭环</text>
+<g filter="url(#shadow)"><rect x="480.0" y="710.0" width="285.0" height="165.0" rx="24" fill="#edf5f0" stroke="#b4c8bf" stroke-width="3" opacity="1"/></g>
+<text x="622.5" y="758.0" text-anchor="middle" font-size="29" font-weight="800" fill="#4b5b54">2 规则闭环</text>
+<text x="622.5" y="804.0" text-anchor="middle" font-size="28" font-weight="500" fill="#37453f">食物来自规则</text>
+<text x="622.5" y="843.0" text-anchor="middle" font-size="28" font-weight="500" fill="#37453f">模型不能拍板</text>
+<line x1="940.8" y1="410.0" x2="940.8" y2="548" stroke="#94aaa1" stroke-width="3" stroke-dasharray="8 10" opacity="0.75"/>
+<line x1="940.8" y1="602" x2="940.8" y2="710.0" stroke="#94aaa1" stroke-width="3" stroke-dasharray="8 10" opacity="0.75"/>
+<g filter="url(#shadow)"><rect x="798.3" y="245.0" width="285.0" height="165.0" rx="24" fill="#f8fbf9" stroke="#b8cec5" stroke-width="3" opacity="1"/></g>
+<text x="940.8" y="293.0" text-anchor="middle" font-size="29" font-weight="800" fill="#184237">3 交互入口</text>
+<text x="940.8" y="339.0" text-anchor="middle" font-size="28" font-weight="500" fill="#283d36">语言选择</text>
+<text x="940.8" y="378.0" text-anchor="middle" font-size="28" font-weight="500" fill="#283d36">想吃 / 想聊 / 不吃</text>
+<circle cx="940.8" cy="575" r="29" fill="#f7fbf8" stroke="#28725e" stroke-width="5"/>
+<text x="940.8" y="585.0" text-anchor="middle" font-size="30" font-weight="800" fill="#28725e">3</text>
+<text x="940.8" y="650.0" text-anchor="middle" font-size="29" font-weight="800" fill="#244a40">3 交互入口</text>
+<g filter="url(#shadow)"><rect x="798.3" y="710.0" width="285.0" height="165.0" rx="24" fill="#edf5f0" stroke="#b4c8bf" stroke-width="3" opacity="1"/></g>
+<text x="940.8" y="758.0" text-anchor="middle" font-size="29" font-weight="800" fill="#4b5b54">3 交互入口</text>
+<text x="940.8" y="804.0" text-anchor="middle" font-size="28" font-weight="500" fill="#37453f">观众被引导</text>
+<text x="940.8" y="843.0" text-anchor="middle" font-size="28" font-weight="500" fill="#37453f">聊天不等于答案</text>
+<line x1="1259.2" y1="410.0" x2="1259.2" y2="548" stroke="#94aaa1" stroke-width="3" stroke-dasharray="8 10" opacity="0.75"/>
+<line x1="1259.2" y1="602" x2="1259.2" y2="710.0" stroke="#94aaa1" stroke-width="3" stroke-dasharray="8 10" opacity="0.75"/>
+<g filter="url(#shadow)"><rect x="1116.7" y="245.0" width="285.0" height="165.0" rx="24" fill="#f8fbf9" stroke="#b8cec5" stroke-width="3" opacity="1"/></g>
+<text x="1259.2" y="293.0" text-anchor="middle" font-size="29" font-weight="800" fill="#184237">4 语音身体</text>
+<text x="1259.2" y="339.0" text-anchor="middle" font-size="28" font-weight="500" fill="#283d36">麦克风 + ASR</text>
+<text x="1259.2" y="378.0" text-anchor="middle" font-size="28" font-weight="500" fill="#283d36">状态机 + TTS</text>
+<circle cx="1259.2" cy="575" r="29" fill="#f7fbf8" stroke="#28725e" stroke-width="5"/>
+<text x="1259.2" y="585.0" text-anchor="middle" font-size="30" font-weight="800" fill="#28725e">4</text>
+<text x="1259.2" y="650.0" text-anchor="middle" font-size="29" font-weight="800" fill="#244a40">4 语音身体</text>
+<g filter="url(#shadow)"><rect x="1116.7" y="710.0" width="285.0" height="165.0" rx="24" fill="#edf5f0" stroke="#b4c8bf" stroke-width="3" opacity="1"/></g>
+<text x="1259.2" y="758.0" text-anchor="middle" font-size="29" font-weight="800" fill="#4b5b54">4 语音身体</text>
+<text x="1259.2" y="804.0" text-anchor="middle" font-size="28" font-weight="500" fill="#37453f">听说与延迟</text>
+<text x="1259.2" y="843.0" text-anchor="middle" font-size="28" font-weight="500" fill="#37453f">变成身体感</text>
+<line x1="1577.5" y1="410.0" x2="1577.5" y2="548" stroke="#94aaa1" stroke-width="3" stroke-dasharray="8 10" opacity="0.75"/>
+<line x1="1577.5" y1="602" x2="1577.5" y2="710.0" stroke="#94aaa1" stroke-width="3" stroke-dasharray="8 10" opacity="0.75"/>
+<g filter="url(#shadow)"><rect x="1435.0" y="245.0" width="285.0" height="165.0" rx="24" fill="#f8fbf9" stroke="#b8cec5" stroke-width="3" opacity="1"/></g>
+<text x="1577.5" y="293.0" text-anchor="middle" font-size="29" font-weight="800" fill="#184237">5 展示身体</text>
+<text x="1577.5" y="339.0" text-anchor="middle" font-size="28" font-weight="500" fill="#283d36">只读展示页</text>
+<text x="1577.5" y="378.0" text-anchor="middle" font-size="28" font-weight="500" fill="#283d36">字幕 + 粒子形变</text>
+<circle cx="1577.5" cy="575" r="29" fill="#f7fbf8" stroke="#28725e" stroke-width="5"/>
+<text x="1577.5" y="585.0" text-anchor="middle" font-size="30" font-weight="800" fill="#28725e">5</text>
+<text x="1577.5" y="650.0" text-anchor="middle" font-size="29" font-weight="800" fill="#244a40">5 展示身体</text>
+<g filter="url(#shadow)"><rect x="1435.0" y="710.0" width="285.0" height="165.0" rx="24" fill="#edf5f0" stroke="#b4c8bf" stroke-width="3" opacity="1"/></g>
+<text x="1577.5" y="758.0" text-anchor="middle" font-size="29" font-weight="800" fill="#4b5b54">5 展示身体</text>
+<text x="1577.5" y="804.0" text-anchor="middle" font-size="28" font-weight="500" fill="#37453f">隐藏后台</text>
+<text x="1577.5" y="843.0" text-anchor="middle" font-size="28" font-weight="500" fill="#37453f">留下模糊存在</text>
+<line x1="1895.8" y1="410.0" x2="1895.8" y2="548" stroke="#94aaa1" stroke-width="3" stroke-dasharray="8 10" opacity="0.75"/>
+<line x1="1895.8" y1="602" x2="1895.8" y2="710.0" stroke="#94aaa1" stroke-width="3" stroke-dasharray="8 10" opacity="0.75"/>
+<g filter="url(#shadow)"><rect x="1753.3" y="245.0" width="285.0" height="165.0" rx="24" fill="#f8fbf9" stroke="#b8cec5" stroke-width="3" opacity="1"/></g>
+<text x="1895.8" y="293.0" text-anchor="middle" font-size="29" font-weight="800" fill="#184237">6 现场收口</text>
+<text x="1895.8" y="339.0" text-anchor="middle" font-size="28" font-weight="500" fill="#283d36">按钮 / 双屏</text>
+<text x="1895.8" y="378.0" text-anchor="middle" font-size="28" font-weight="500" fill="#283d36">部署 / 测试</text>
+<circle cx="1895.8" cy="575" r="29" fill="#f7fbf8" stroke="#28725e" stroke-width="5"/>
+<text x="1895.8" y="585.0" text-anchor="middle" font-size="30" font-weight="800" fill="#28725e">6</text>
+<text x="1895.8" y="650.0" text-anchor="middle" font-size="29" font-weight="800" fill="#244a40">6 现场收口</text>
+<g filter="url(#shadow)"><rect x="1753.3" y="710.0" width="285.0" height="165.0" rx="24" fill="#edf5f0" stroke="#b4c8bf" stroke-width="3" opacity="1"/></g>
+<text x="1895.8" y="758.0" text-anchor="middle" font-size="29" font-weight="800" fill="#4b5b54">6 现场收口</text>
+<text x="1895.8" y="804.0" text-anchor="middle" font-size="28" font-weight="500" fill="#37453f">AI 雇佣人类</text>
+<text x="1895.8" y="843.0" text-anchor="middle" font-size="28" font-weight="500" fill="#37453f">完成现场关系</text>
+<rect x="405.0" y="1040.0" width="1390.0" height="66.0" rx="33" fill="#eff7f2" stroke="#bdcec6" stroke-width="3" opacity="0.92"/>
+<text x="1100.0" y="1083.0" text-anchor="middle" font-size="33" font-weight="800" fill="#31594d">后续展开：语音模块｜交互模块｜心理机制模块</text>
+</svg>
